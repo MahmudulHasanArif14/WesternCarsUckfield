@@ -239,7 +239,7 @@ export function QuoteForm() {
           error={errors.pickup}
           errorId={errorId("pickup")}
           describe={describe("pickup")}
-          placeholder="Lower Street, Pulborough"
+          placeholder="Street address, Portsmouth"
         />
         <Field
           name="destination"

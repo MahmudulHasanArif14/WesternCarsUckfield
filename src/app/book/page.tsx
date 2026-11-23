@@ -12,7 +12,7 @@ import { business } from "@/lib/business";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = {
-  title: "Get a Fixed Price — Book a Taxi in Pulborough",
+  title: "Book a Portsmouth Taxi | Get a Fixed Price",
   description: `Request a fixed price from ${business.name}. Tell us where and when and we will quote the whole journey before you travel. Or call ${business.phone}, answered ${business.hours}.`,
   alternates: { canonical: "/book" },
 };

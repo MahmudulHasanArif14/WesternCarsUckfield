@@ -39,7 +39,7 @@ export async function generateMetadata({
   const service = getService(slug);
   if (!service) return { title: "Service not found" };
   return {
-    title: `${service.name} in West Sussex`,
+    title: `${service.name} in Portsmouth and Hampshire`,
     description: service.summary,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
@@ -94,7 +94,7 @@ export default async function ServicePage({
       <PageHero
         eyebrow={service.group.toUpperCase()}
         photo={service.photo as PhotoKey}
-        title={`${service.name} in West Sussex`}
+        title={`${service.name} in Portsmouth and Hampshire`}
         lede={service.summary}
         trail={[
           { name: "Home", path: "/" },
@@ -156,14 +156,7 @@ export default async function ServicePage({
                 WhatsApp us
               </ButtonLink>
               <p className="text-xs text-muted">
-                Answered {business.hours}. Or email{" "}
-                <a
-                  href={business.emailHref}
-                  className="font-semibold break-all text-primary underline"
-                >
-                  {business.email}
-                </a>
-                .
+                Answered {business.hours}.
               </p>
             </div>
           </aside>

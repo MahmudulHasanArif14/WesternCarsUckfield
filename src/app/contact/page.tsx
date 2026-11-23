@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  MailIcon,
   PageHero,
   PhoneIcon,
   Section,
@@ -11,8 +10,8 @@ import { business } from "@/lib/business";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = {
-  title: "Contact Us — Call, WhatsApp or Email",
-  description: `Contact ${business.name}: call ${business.phone}, WhatsApp ${business.whatsapp} or email ${business.email}. Answered ${business.hours}.`,
+  title: "Contact Western Cars Portsmouth | Call or WhatsApp",
+  description: `Contact ${business.name}: call ${business.phone} or WhatsApp ${business.whatsapp}. Answered ${business.hours}.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -34,15 +33,6 @@ const channels = [
     note: "Good for sending a flight number, an address or a photo of a parking spot — and you keep a copy of the conversation.",
     Icon: WhatsAppIcon,
     external: true,
-  },
-  {
-    key: "email",
-    label: "Email",
-    value: business.email,
-    href: business.emailHref,
-    note: "Best for account enquiries, written quotes, invoices and wedding or event itineraries.",
-    Icon: MailIcon,
-    external: false,
   },
 ];
 
@@ -73,7 +63,7 @@ export default function ContactPage() {
       />
 
       <Section>
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {channels.map(({ key, label, value, href, note, Icon, external }) => (
             <a
               key={key}
@@ -106,8 +96,8 @@ export default function ContactPage() {
           <div>
             <SectionHead
               eyebrow="WHEN WE ANSWER"
-              title={`Open ${business.hours}`}
-              lede="Including bank holidays, Christmas Day and New Year. Early-morning airport runs and late-night returns are routine work, not an exception."
+              title="Open 24/7, every day"
+              lede="Open Monday through Sunday, 24 hours a day. Including bank holidays, Christmas Day and New Year. Early-morning airport runs and late-night returns are routine work, not an exception."
             />
             <dl className="mt-7 grid gap-4">
               {[
@@ -164,6 +154,56 @@ export default function ContactPage() {
               </Link>{" "}
               and we will come back to you with a fixed price.
             </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section>
+        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch">
+          <div className="overflow-hidden rounded-lg border border-line bg-mist shadow-sm">
+            <iframe
+              title={`Map showing ${business.name} at ${business.addressStreet}, ${business.addressLocality}`}
+              src={business.mapEmbedUrl}
+              width="100%"
+              height="420"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block border-0"
+            />
+          </div>
+          <div className="rounded-lg border border-line bg-surface p-6 shadow-sm md:p-8">
+            <h2 className="text-2xl font-bold">Our Portsmouth address</h2>
+            <address className="mt-4 text-sm leading-relaxed not-italic text-muted">
+              {business.addressStreet}<br />
+              {business.addressLocality}, {business.addressRegion} {business.postalCode}<br />
+              United Kingdom
+            </address>
+            <div className="mt-6 grid gap-3">
+              <a
+                href={business.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary underline"
+              >
+                Open in Google Maps
+              </a>
+              <a
+                href={business.googleReviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary underline"
+              >
+                Leave a Google review
+              </a>
+              <a
+                href={business.trustpilotUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary underline"
+              >
+                Leave a Trustpilot review
+              </a>
+            </div>
           </div>
         </div>
       </Section>

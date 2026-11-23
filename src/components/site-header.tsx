@@ -119,7 +119,7 @@ export function SiteHeader() {
             />
             <span className="flex flex-col leading-none">
               <span className="text-lg font-bold tracking-tight">
-                Western Cars
+                {business.name}
               </span>
               <span className="mt-1 hidden text-xs font-semibold tracking-wide text-muted uppercase sm:inline">
                 {business.base} · {business.tagline}

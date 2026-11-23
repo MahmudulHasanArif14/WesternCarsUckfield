@@ -4,38 +4,44 @@
  */
 
 export const business = {
-  name: "Western Cars Pulborough",
-  legalName: "Western Cars Pulborough",
+  name: "Western Cars Portsmouth",
+  legalName: "Western Cars Portsmouth",
   tagline: "Taxi & Private Hire",
-  url: "https://westerncarspulborough.co.uk",
-  phone: "01798 305555",
-  phoneHref: "tel:+441798305555",
-  email: "info@westerncarspulborough.co.uk",
-  emailHref: "mailto:info@westerncarspulborough.co.uk",
+  url: "https://westerncarsportsmouth.co.uk/",
+  phone: "023 9326 7000",
+  phoneHref: "tel:+442393267000",
   whatsapp: "+44 7722 489859",
   whatsappHref: "https://wa.me/447722489859",
   /** Live online booking system (iCabbi web booker). */
   bookingUrl: "https://westerncars.webbooker.icabbi.com/",
   /** iCabbi app listing — one link that resolves to Play Store or App Store. */
   appUrl: "https://icab.bi/Western",
+  googleReviewUrl: "https://g.page/r/CXS3Qdpj1kIsEBM/review",
+  googleProfileUrl: "https://share.google/pyF9G4lQgoN33SS9e",
+  trustpilotUrl: "https://uk.trustpilot.com/review/westerncars.co.uk",
+  mapUrl:
+    "https://www.google.com/maps/search/?api=1&query=1000%20Lakeside%20North%20Harbour%2C%20Western%20Rd%2C%20Portsmouth%20PO6%203EZ",
+  mapEmbedUrl:
+    "https://www.google.com/maps?q=1000%20Lakeside%20North%20Harbour%2C%20Western%20Rd%2C%20Portsmouth%20PO6%203EZ&output=embed",
 
   /**
-   * Positioning: the firm SERVES the whole of West Sussex. Pulborough is in the
-   * name, not the limit of the coverage. Use `region` in customer-facing copy
-   * and `base` only where the office location is genuinely the point.
+   * Positioning: the firm serves Portsmouth and the surrounding areas. Use
+   * `region` in customer-facing copy and `base` for the office location.
    */
-  region: "West Sussex",
-  regionLong: "West Sussex and the surrounding counties",
+  region: "Portsmouth and surrounding areas",
+  regionLong: "Portsmouth, Hampshire and surrounding areas",
   /** The area served, for copy like "licensed across {area}". */
-  area: "West Sussex",
-  base: "Pulborough",
+  area: "Portsmouth and Hampshire",
+  base: "Portsmouth",
   /** Kept for schema.org PostalAddress, which needs a real locality. */
-  addressLocality: "Pulborough",
-  addressRegion: "West Sussex",
+  addressStreet: "1000 Lakeside North Harbour, Regus, Western Rd",
+  addressLocality: "Portsmouth",
+  addressRegion: "Hampshire",
+  postalCode: "PO6 3EZ",
 
   hours: "24 hours a day, 7 days a week",
   /** Approximate centroid of the coverage area, for LocalBusiness geo. */
-  geo: { lat: 50.9576, lng: -0.5139, radiusKm: 40 },
+  geo: { lat: 50.8467, lng: -1.0873, radiusKm: 35 },
 } as const;
 
 export const airports = [
@@ -75,188 +81,125 @@ export const towns = [
   {
     slug: "pulborough",
     name: "Pulborough",
-    photo: "pulboroughStation",
+    photo: "carMpvFront",
     summary:
-      "Taxis in Pulborough for the station, the surgery, the shops and the airport — pre-booked or as soon as we can reach you.",
+      "Pulborough taxis for local journeys, station transfers, appointments and airport transfers — pre-booked or on demand.",
     body: [
-      "Pulborough is where the office sits, so it is the quickest place in the county for us to reach. Station pickups are the bread and butter: the Arun Valley line into Victoria and down to Bognor means a lot of our mornings start on the station approach and a lot of our evenings end there.",
-      "We know which platform the London trains come into, where the drop-off actually is rather than where the signs suggest, and how long the queue onto the A29 takes at half past eight. For a train you cannot miss, book the night before and we will be outside with time in hand.",
-      "Beyond the station it is the everyday work — the surgery, Sainsbury's, the school run, the pub and home. Short journeys get the same dispatch and the same drivers as the long airport runs.",
+      "Western Cars Portsmouth provides pre-booked and local taxi journeys from Pulborough and the surrounding area.",
+      "We regularly take passengers to Pulborough railway station, local appointments, hotels, airports and destinations across the UK mainland.",
+      "For anything time-critical, book in advance and we will confirm the vehicle, pickup details and fixed price before you travel.",
     ],
-    nearby: ["Codmore Hill", "Hardham", "Nutbourne", "West Chiltington"],
+    nearby: ["West Chiltington", "Storrington", "Billingshurst", "Southwater"],
     journeys: [
-      { to: "Gatwick Airport", time: "approx. 50 minutes" },
-      { to: "Heathrow Airport", time: "approx. 1h 30m" },
-      { to: "Chichester", time: "approx. 35 minutes" },
-      { to: "Horsham", time: "approx. 30 minutes" },
-    ],
-  },
-  {
-    slug: "horsham",
-    name: "Horsham",
-    photo: "horsham",
-    summary:
-      "Taxis and airport transfers in Horsham, with fixed prices to Gatwick and corporate accounts for local employers.",
-    body: [
-      "Horsham is our busiest town after Pulborough, and it is mostly two kinds of work: Gatwick runs, because the airport is barely half an hour up the road, and business travel for the employers around the town centre and the Broadbridge Heath side.",
-      "Gatwick from Horsham is short enough that people are tempted to drive and park — until they price a fortnight in the long stay. We quote a fixed return that usually lands under the parking, and nobody has to leave a car sitting at the airport.",
-      "Evening and weekend work runs to Brighton, the Horsham restaurants and the London trains out of Horsham station.",
-    ],
-    nearby: ["Broadbridge Heath", "Southwater", "Roffey", "Warnham"],
-    journeys: [
-      { to: "Gatwick Airport", time: "approx. 30 minutes" },
-      { to: "Heathrow Airport", time: "approx. 1h 15m" },
-      { to: "Central London", time: "approx. 1h 30m" },
-      { to: "Brighton", time: "approx. 50 minutes" },
-    ],
-  },
-  {
-    slug: "chichester",
-    name: "Chichester",
-    photo: "downsEntrance",
-    summary:
-      "Chichester taxis for the Festival Theatre, Goodwood, the hospital and airport transfers across the county.",
-    body: [
-      "Chichester work has a rhythm to it: theatre nights at the Festival Theatre, race meetings and the Revival up at Goodwood, hospital appointments at St Richard's, and a steady flow of airport runs from the villages around the city.",
-      "For the theatre and for Goodwood the journey home is the part that matters. We hold the vehicle for your end time rather than making you join the scrum for a cab afterwards, which on a Revival weekend is the difference between leaving and waiting an hour.",
-      "The city centre is largely pedestrianised, so we will agree a specific pickup point when you book instead of guessing at a street corner.",
-    ],
-    nearby: ["Lavant", "Bosham", "Selsey", "Tangmere", "Westhampnett"],
-    journeys: [
-      { to: "Goodwood", time: "approx. 15 minutes" },
+      { to: "Southampton Airport", time: "approx. 30 minutes" },
       { to: "Gatwick Airport", time: "approx. 1h 15m" },
-      { to: "Southampton Port", time: "approx. 50 minutes" },
-      { to: "Portsmouth", time: "approx. 40 minutes" },
+      { to: "Pulborough Station", time: "approx. 10 minutes" },
+      { to: "Southampton Cruise Terminal", time: "approx. 35 minutes" },
     ],
   },
   {
-    slug: "worthing",
-    name: "Worthing",
-    photo: "worthing",
+    slug: "fareham",
+    name: "Fareham",
+    photo: "carSaloon",
     summary:
-      "Worthing taxis and airport transfers, with minibuses for groups and accessible vehicles for hospital runs.",
+      "Taxi and private hire journeys in Fareham, including local pickups and airport transfers.",
     body: [
-      "Worthing is a big town with a lot of coast, and the work splits between seafront and station journeys, hospital runs to Worthing Hospital, and airport transfers from the residential streets inland.",
-      "Group travel is common here — nights out along the seafront, trips over to Brighton, and family parties that need six or eight seats rather than two cars. One minibus keeps everyone together at one fare.",
-      "We also run a good deal of accessible work in Worthing: ramp-access vehicles for appointments and day centres, with no charge for the extra loading time.",
+      "We provide pre-booked taxi journeys between Fareham, Portsmouth and destinations across Hampshire.",
+      "Airport, cruise port and railway station transfers can be arranged as fixed-price journeys before travel.",
+      "Local, group and accessible vehicles can be matched to the passenger and luggage requirements.",
     ],
-    nearby: ["Goring-by-Sea", "Findon", "Lancing", "Ferring", "Durrington"],
+    nearby: ["Portchester", "Stubbington", "Swanwick", "Titchfield"],
     journeys: [
-      { to: "Gatwick Airport", time: "approx. 1 hour" },
-      { to: "Brighton", time: "approx. 30 minutes" },
-      { to: "Heathrow Airport", time: "approx. 1h 40m" },
-      { to: "Southampton Port", time: "approx. 1h 15m" },
+      { to: "Portsmouth", time: "approx. 20 minutes" },
+      { to: "Southampton Airport", time: "approx. 25 minutes" },
+      { to: "Southampton Cruise Terminal", time: "approx. 25 minutes" },
+      { to: "Gatwick Airport", time: "approx. 1h 30m" },
     ],
   },
   {
-    slug: "arundel",
-    name: "Arundel",
-    photo: "arundel",
+    slug: "havant",
+    name: "Havant",
+    photo: "carEstate",
     summary:
-      "Arundel taxis for weddings, events at the castle, the station and airport transfers along the Arun valley.",
+      "Havant taxis for local journeys, railway transfers and fixed-price airport or port travel.",
     body: [
-      "Arundel punches above its size for event work. Weddings at the castle and the cathedral, the festival in August, and a steady stream of visitors who arrive by train and need moving the last mile up the hill.",
-      "The town is awkward for vehicles — narrow streets, a one-way system and limited stopping — so we agree the pickup point when you book rather than circling. For weddings we drive the route beforehand and know where the car can actually wait.",
-      "Arundel station is on the Arun Valley line, which makes it a common start point for London journeys and a common finish point for people coming home late.",
+      "We cover Havant and nearby Hampshire areas for pre-booked local and longer-distance journeys.",
+      "Airport, ferry port and railway station transfers can be arranged with a confirmed vehicle and fixed price.",
+      "Tell us the pickup, destination, passengers and luggage so we can match the right vehicle.",
     ],
-    nearby: ["Amberley", "Burpham", "Lyminster", "Walberton", "Slindon"],
+    nearby: ["Bedhampton", "Emsworth", "Waterlooville", "Hayling Island"],
     journeys: [
-      { to: "Gatwick Airport", time: "approx. 1 hour" },
-      { to: "Chichester", time: "approx. 25 minutes" },
-      { to: "Goodwood", time: "approx. 30 minutes" },
-      { to: "Worthing", time: "approx. 25 minutes" },
+      { to: "Portsmouth", time: "approx. 25 minutes" },
+      { to: "Southampton Airport", time: "approx. 45 minutes" },
+      { to: "Gatwick Airport", time: "approx. 1h 20m" },
+      {
+        to: "Portsmouth International Ferry Terminal",
+        time: "approx. 25 minutes",
+      },
     ],
   },
   {
-    slug: "petworth",
-    name: "Petworth",
-    photo: "petworth",
+    slug: "gosport",
+    name: "Gosport",
+    photo: "carMpvSide",
     summary:
-      "Petworth taxis and private hire, covering the town, Petworth House events and the surrounding villages.",
+      "Gosport taxis for local journeys, Portsmouth crossings and fixed-price airport transfers.",
     body: [
-      "Petworth has no railway station, which changes the job entirely: almost everything here is a car journey, and people book further ahead because there is no fallback if a taxi does not turn up.",
-      "We cover the town and the villages around it — Tillington, Lurgashall, Lodsworth, Northchapel — for appointments, shopping trips, the pub and the long runs to the airports. Standing bookings are common for anyone making the same trip each week.",
-      "Events at Petworth House and the antiques trade bring visitors who need moving between the town, the hotels and the stations at Pulborough and Haslemere.",
+      "We provide pre-booked taxi journeys across Gosport and the surrounding peninsula.",
+      "We can arrange local trips, cruise port travel and airport transfers with passengers and luggage confirmed before departure.",
+      "Accessible and group vehicles are available when requested and confirmed at booking.",
     ],
-    nearby: ["Tillington", "Lurgashall", "Lodsworth", "Northchapel", "Fittleworth"],
+    nearby: ["Lee-on-the-Solent", "Alverstoke", "Stokes Bay", "Elson"],
     journeys: [
-      { to: "Pulborough station", time: "approx. 15 minutes" },
-      { to: "Haslemere station", time: "approx. 25 minutes" },
-      { to: "Gatwick Airport", time: "approx. 1h 5m" },
-      { to: "Chichester", time: "approx. 30 minutes" },
+      { to: "Portsmouth", time: "approx. 15 minutes" },
+      { to: "Southampton Cruise Terminal", time: "approx. 45 minutes" },
+      { to: "Southampton Airport", time: "approx. 40 minutes" },
+      { to: "Gatwick Airport", time: "approx. 1h 30m" },
     ],
   },
   {
-    slug: "storrington",
-    name: "Storrington",
-    photo: "storrington",
+    slug: "southampton",
+    name: "Southampton",
+    photo: "carExecutive",
     summary:
-      "Storrington taxis for local journeys, appointments, Pulborough station and fixed-price airport transfers.",
+      "Southampton taxis for cruise port transfers, airport journeys and private hire travel.",
     body: [
-      "Storrington sits right under the Downs, ten minutes from the office, and is one of the places we cover most reliably at short notice.",
-      "Much of the work here is appointments and station runs — Pulborough for the London line, Amberley for the local stops — plus a good deal of evening work to Worthing and Brighton.",
-      "We do a lot of accessible and assisted journeys in and around Storrington. If you need help to the door or extra time getting in and out, say so when you book and the driver will allow for it.",
+      "We run pre-booked journeys from Portsmouth and Hampshire to Southampton and Southampton cruise terminals.",
+      "Airport and port transfers can include confirmed pickup details, fixed pricing and luggage capacity.",
+      "Executive, group and accessible vehicles can be arranged when requested.",
     ],
-    nearby: ["Sullington", "Washington", "Ashington", "West Chiltington", "Amberley"],
+    nearby: ["Eastleigh", "Totton", "Ocean Village", "Hythe"],
     journeys: [
-      { to: "Pulborough station", time: "approx. 10 minutes" },
-      { to: "Gatwick Airport", time: "approx. 55 minutes" },
-      { to: "Worthing", time: "approx. 25 minutes" },
-      { to: "Brighton", time: "approx. 45 minutes" },
-    ],
-  },
-  {
-    slug: "billingshurst",
-    name: "Billingshurst",
-    photo: "downs",
-    summary:
-      "Billingshurst taxis and airport transfers, with station runs on the Arun Valley line and fixed Gatwick prices.",
-    body: [
-      "Billingshurst is a commuter village with a station, which means early mornings and late evenings: the first trains to London and the last ones back.",
-      "Gatwick is about forty minutes away, close enough that we run a lot of early transfers from here — the 4am pickups that nobody else wants and we take as normal work.",
-      "The village has grown a good deal, and the newer estates off the Stane Street side are easy to get lost in. Give us the street name and we will find it; we have been to most of them.",
-    ],
-    nearby: ["Wisborough Green", "Adversane", "Five Oaks", "Barns Green", "Kirdford"],
-    journeys: [
-      { to: "Gatwick Airport", time: "approx. 40 minutes" },
-      { to: "Horsham", time: "approx. 20 minutes" },
-      { to: "Heathrow Airport", time: "approx. 1h 20m" },
-      { to: "Central London", time: "approx. 1h 40m" },
+      { to: "Southampton Cruise Terminal", time: "approx. 35 minutes" },
+      { to: "Southampton Airport", time: "approx. 30 minutes" },
+      { to: "Portsmouth", time: "approx. 35 minutes" },
+      { to: "Gatwick Airport", time: "approx. 1h 30m" },
     ],
   },
 ] as const satisfies readonly Town[];
 
 /** Covered, but without a page of their own. */
 export const otherAreas = [
-  "Midhurst",
-  "Littlehampton",
-  "Bognor Regis",
-  "Haslemere",
-  "Steyning",
-  "Pease Pottage",
-  "Crawley",
-  "Burgess Hill",
-  "Haywards Heath",
-  "East Grinstead",
-  "Shoreham-by-Sea",
-  "Lancing",
-  "Henfield",
-  "Pulborough villages",
-  "Amberley",
-  "Fittleworth",
-  "Wisborough Green",
-  "Rudgwick",
-  "Loxwood",
-  "Selsey",
-  "Bosham",
+  "Southsea",
+  "Port Solent",
+  "Cosham",
+  "Waterlooville",
+  "Gosport",
+  "Portchester",
+  "Titchfield",
+  "Stubbington",
   "Emsworth",
+  "Hayling Island",
+  "Lee-on-the-Solent",
+  "Alverstoke",
+  "Petersfield",
+  "Bognor Regis",
+  "Chichester",
+  "Southampton",
 ] as const;
 
 /** Flat list of every named place, for schema areaServed and the footer. */
-export const areas = [
-  ...towns.map((t) => t.name),
-  ...otherAreas,
-] as const;
+export const areas = [...towns.map((t) => t.name), ...otherAreas] as const;
 
 export function getTown(slug: string): Town | undefined {
   return towns.find((t) => t.slug === slug);
@@ -293,9 +236,9 @@ export const services: Service[] = [
     featured: true,
     alsoKnownAs: ["Airport shuttle service", "Meet and greet service"],
     summary:
-      "Fixed-price airport transfers from Pulborough to Gatwick, Heathrow and every major UK airport, with flight tracking and meet and greet.",
+      "Fixed-price airport transfers from Portsmouth to Gatwick, Heathrow and every major UK airport, with flight tracking and meet and greet.",
     body: [
-      "We run airport transfers from Pulborough and the surrounding villages every day of the year, at any hour. Gatwick is our most common run and takes around 50 minutes door to door; Heathrow is roughly 90 minutes depending on the M25.",
+      "We run airport transfers from Portsmouth and the surrounding Hampshire area every day of the year, at any hour. Gatwick and Heathrow journeys are quoted for the whole transfer before you travel.",
       "Your driver tracks your inbound flight. If you land early we are already there; if you are delayed, your pickup moves with the flight at no extra charge. For arrivals we offer meet and greet in the terminal with a name board, or a kerbside pickup if you would rather go straight to the car.",
       "Prices are quoted and fixed before you travel — no meter, no surcharge for a late landing, and no parking charges added afterwards.",
     ],
@@ -317,9 +260,9 @@ export const services: Service[] = [
     featured: true,
     alsoKnownAs: ["Corporate account service", "Executive service"],
     summary:
-      "Account-based corporate travel and executive cars for businesses across West Sussex, with monthly invoicing and named drivers.",
+      "Account-based corporate travel and executive cars for businesses across Portsmouth and Hampshire, with monthly invoicing and named drivers.",
     body: [
-      "We hold corporate accounts for employers across West Sussex, from single-site offices to companies moving visiting clients between London and the South Coast. Bookings are placed by phone, email or WhatsApp and confirmed back to whoever needs the confirmation.",
+      "We hold corporate accounts for employers across Portsmouth and Hampshire, from single-site offices to companies moving visiting clients between London and the South Coast. Bookings are placed by phone, email or WhatsApp and confirmed back to whoever needs the confirmation.",
       "Accounts are invoiced monthly with a cost centre or reference against each journey, so travel can be reconciled without chasing receipts. Regular runs — the same station pickup each Monday, the same airport trip each quarter — can be set as a standing booking.",
       "For client-facing journeys we assign an executive saloon and a driver who knows the route, suited and briefed on where to wait.",
     ],
@@ -340,7 +283,7 @@ export const services: Service[] = [
     group: "Specialist",
     featured: true,
     summary:
-      "Wheelchair accessible taxis in Pulborough with ramp access, four-point restraints and drivers trained in safe loading.",
+      "Wheelchair accessible taxis in Portsmouth with ramp access, four-point restraints and drivers trained in safe loading.",
     body: [
       "Our wheelchair accessible vehicles take most manual and powered chairs without the passenger needing to transfer. Access is by a non-slip ramp at the rear, and the chair is secured with a four-point restraint system plus a separate occupant belt.",
       "Drivers are trained in safe loading and will take the time it needs — there is no rush and no charge for the extra minutes. A companion or carer travels in the same vehicle at no additional cost.",
@@ -364,7 +307,7 @@ export const services: Service[] = [
     featured: true,
     alsoKnownAs: ["Wedding taxi transport"],
     summary:
-      "Wedding car hire and guest transport across West Sussex — a smart car for the couple and minibuses to move everyone else.",
+      "Wedding car hire and guest transport across Portsmouth and Hampshire — a smart car for the couple and minibuses to move everyone else.",
     body: [
       "Wedding work is two jobs: getting the couple there calmly and on time, and moving everyone else without anybody being left on a verge. We quote for both together.",
       "For the couple we provide a valeted car with a suited driver who has driven the route beforehand and knows where to stop for photographs. For guests we run shuttles between hotel, ceremony and reception, as many loops as needed, and we take the last guests home at the end of the night.",
@@ -440,7 +383,7 @@ export const services: Service[] = [
     group: "Travel",
     alsoKnownAs: ["Transportation service"],
     summary:
-      "Fixed-price long-distance taxi journeys from Pulborough to anywhere in the UK, including cruise ports and university runs.",
+      "Fixed-price long-distance taxi journeys from Portsmouth to anywhere in the UK, including cruise ports and university runs.",
     body: [
       "We take long-distance bookings anywhere on the UK mainland — London and the South Coast most often, but regularly the Midlands, the West Country, Wales and the North.",
       "Long journeys are quoted as a fixed total rather than left on a meter, so the price does not move with traffic. On runs beyond about three hours we build in a comfort stop and, where the distance warrants it, a second driver.",
@@ -462,14 +405,14 @@ export const services: Service[] = [
     short: "Local taxis",
     group: "Travel",
     summary:
-      "Local taxis in Pulborough and the surrounding villages — station runs, shopping trips, appointments and school journeys.",
+      "Local taxis in Portsmouth and the surrounding Hampshire area — station runs, shopping trips, appointments and school journeys.",
     body: [
-      "The everyday work: Pulborough station, the shops, the surgery, the school gates, the pub and home again. Short local journeys matter as much to us as the long airport runs, and they are dispatched from the same office.",
+      "The everyday work: Portsmouth stations, shops, appointments, the schools and home again. Short local journeys matter as much to us as the long airport runs.",
       "Pre-book for anything time-critical — a train to catch, a hospital appointment — and we will be outside before you need to leave. For regular journeys such as a weekly appointment we can set a standing booking so you do not have to ring each time.",
-      "We cover Pulborough, Petworth, Billingshurst, Storrington, Arundel, Midhurst and the villages between.",
+      "We cover Portsmouth, Southsea, Port Solent, Fareham, Havant, Gosport and the surrounding Hampshire area.",
     ],
     includes: [
-      "Pulborough station pickups and drop-offs",
+      "Portsmouth station pickups and drop-offs",
       "Appointments, surgeries and hospital runs",
       "Standing bookings for regular journeys",
       "School and college journeys",
@@ -484,7 +427,7 @@ export const services: Service[] = [
     short: "Courier & parcels",
     group: "Business",
     summary:
-      "Same-day courier service from Pulborough — documents, parcels and urgent items delivered direct with no depot and no sorting.",
+      "Same-day courier service from Portsmouth — documents, parcels and urgent items delivered direct with no depot and no sorting.",
     body: [
       "A same-day courier run is a taxi journey without a passenger: your item is collected, driven straight to the address, and handed over. It never enters a depot, is never sorted, and is never left with a neighbour.",
       "We carry legal documents, signed contracts, keys, samples, spare parts, prescriptions and anything else that has to be somewhere today. The driver stays with the item for the whole journey.",
@@ -507,7 +450,7 @@ export const services: Service[] = [
     group: "Occasions",
     alsoKnownAs: ["Event hire taxi transport", "Event hire car service"],
     summary:
-      "Event transport and car hire with driver for race days, concerts, corporate days out and parties across West Sussex and beyond.",
+      "Event transport and car hire with driver for race days, concerts, corporate days out and parties across Portsmouth and beyond.",
     body: [
       "Event travel is usually about the journey home, not the journey out. We hold vehicles for your end time so a group of twenty is not competing with everyone else for the same two taxis at eleven o'clock.",
       "Goodwood, Fontwell, Glyndebourne, Brighton and the London arenas are regular destinations. For larger groups we run several vehicles on a staggered schedule and keep one back for anyone who leaves late.",
@@ -529,7 +472,7 @@ export const services: Service[] = [
     short: "Pet friendly",
     group: "Specialist",
     summary:
-      "Pet friendly taxis in Pulborough — dogs and other animals welcome, with vet trips and airport runs taken as standard.",
+      "Pet friendly taxis in Portsmouth — dogs and other animals welcome, with vet trips and airport runs taken as standard.",
     body: [
       "Not every taxi will take a dog. Ours will, as long as you tell us when you book so we send a suitable vehicle and allow for the space.",
       "Dogs travel in the boot area or footwell depending on size; bring a crate or a harness if your animal has one. Vet and emergency vet trips are a regular run for us, including out of hours.",

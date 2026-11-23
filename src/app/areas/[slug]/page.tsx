@@ -84,7 +84,7 @@ export default async function TownPage({
       />
 
       <PageHero
-        eyebrow={`${town.name.toUpperCase()}, WEST SUSSEX`}
+        eyebrow={`${town.name.toUpperCase()}, HAMPSHIRE`}
         photo={town.photo as PhotoKey}
         title={`Taxi in ${town.name} — airport transfers and private hire`}
         lede={town.summary}
@@ -107,9 +107,7 @@ export default async function TownPage({
         <div className="grid gap-9 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
           <div className="grid gap-6">
             <div className="rounded-sm border border-primary bg-mist/40 p-6">
-              <h2 className="text-base font-bold">
-                Do you cover {town.name}?
-              </h2>
+              <h2 className="text-base font-bold">Do you cover {town.name}?</h2>
               <p className="mt-3 text-base">
                 Yes. {business.name} covers {town.name} and the whole of{" "}
                 {business.region}, {business.hours}. We run fixed-price airport
@@ -149,9 +147,7 @@ export default async function TownPage({
           </div>
 
           <aside className="rounded-lg border border-line bg-surface p-6 shadow-sm lg:sticky lg:top-[96px]">
-            <h2 className="text-lg font-bold">
-              From {town.name}, typically
-            </h2>
+            <h2 className="text-lg font-bold">From {town.name}, typically</h2>
             <ul className="mt-4 grid gap-3">
               {town.journeys.map((j) => (
                 <li
@@ -166,6 +162,12 @@ export default async function TownPage({
             <p className="mt-4 text-xs text-muted">
               Door-to-door estimates that vary with traffic. Every journey is
               quoted as a fixed price before you travel.
+            </p>
+            <p className="mt-4 border-t border-line pt-4 text-sm">
+              <span className="block font-bold">Opening hours</span>
+              <span className="mt-1 block text-muted">
+                Monday to Sunday: 24 hours
+              </span>
             </p>
             <div className="mt-6 border-t border-line pt-6">
               <CtaGroup

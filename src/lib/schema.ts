@@ -12,7 +12,7 @@ const ORG_ID = `${business.url}/#organization`;
 /**
  * LocalBusiness / TaxiService graph for the whole site.
  *
- * GEO note: `areaServed` is the full West Sussex coverage, not just the base
+ * GEO note: `areaServed` is the full Portsmouth coverage, not just the base
  * town, and is expressed both as an administrative area and as a service
  * radius so that search and assistant surfaces can resolve either.
  */
@@ -25,12 +25,13 @@ export function organizationSchema() {
     legalName: business.legalName,
     description: `Licensed taxi and private hire covering the whole of ${business.region}. Fixed-price airport transfers, corporate accounts, wheelchair accessible vehicles, weddings and executive travel, ${business.hours}.`,
     url: business.url,
-    telephone: "+441798305555",
-    email: business.email,
+    sameAs: [business.googleProfileUrl, business.trustpilotUrl],
+    hasMap: business.mapUrl,
+    telephone: business.phoneHref.replace("tel:", ""),
     priceRange: "££",
     currenciesAccepted: "GBP",
     paymentAccepted: "Cash, Credit Card, Debit Card, Invoice",
-    image: `${business.url}/images/car-saloon.jpg`,
+    image: `${business.url}/images/car-saloon.png`,
     logo: {
       "@type": "ImageObject",
       url: `${business.url}/logo.png`,
@@ -39,8 +40,10 @@ export function organizationSchema() {
     },
     address: {
       "@type": "PostalAddress",
+      streetAddress: business.addressStreet,
       addressLocality: business.addressLocality,
       addressRegion: business.addressRegion,
+      postalCode: business.postalCode,
       addressCountry: "GB",
     },
     geo: {
@@ -65,7 +68,7 @@ export function organizationSchema() {
     areaServed: [
       {
         "@type": "AdministrativeArea",
-        name: "West Sussex",
+        name: business.addressRegion,
         containedInPlace: { "@type": "Country", name: "United Kingdom" },
       },
       ...areas.map((a) => ({ "@type": "City", name: a })),
@@ -109,7 +112,7 @@ export function organizationSchema() {
     contactPoint: [
       {
         "@type": "ContactPoint",
-        telephone: "+441798305555",
+        telephone: business.phoneHref.replace("tel:", ""),
         contactType: "reservations",
         availableLanguage: "English",
         areaServed: "GB",
@@ -130,7 +133,7 @@ export function organizationSchema() {
       },
       {
         "@type": "ContactPoint",
-        telephone: "+447722489859",
+        telephone: business.whatsapp.replace(/\s/g, ""),
         contactType: "customer support",
         availableLanguage: "English",
       },
@@ -149,11 +152,14 @@ export function serviceSchema(slug: string, name: string, summary: string) {
     provider: { "@id": ORG_ID },
     areaServed: {
       "@type": "AdministrativeArea",
-      name: "West Sussex",
+      name: business.addressRegion,
     },
     availableChannel: {
       "@type": "ServiceChannel",
-      servicePhone: { "@type": "ContactPoint", telephone: "+441798305555" },
+      servicePhone: {
+        "@type": "ContactPoint",
+        telephone: business.phoneHref.replace("tel:", ""),
+      },
       serviceUrl: business.bookingUrl,
     },
   };
@@ -175,14 +181,17 @@ export function townServiceSchema(town: Town) {
         name: town.name,
         containedInPlace: {
           "@type": "AdministrativeArea",
-          name: "West Sussex",
+          name: business.addressRegion,
         },
       },
       ...town.nearby.map((n) => ({ "@type": "Place", name: n })),
     ],
     availableChannel: {
       "@type": "ServiceChannel",
-      servicePhone: { "@type": "ContactPoint", telephone: "+441798305555" },
+      servicePhone: {
+        "@type": "ContactPoint",
+        telephone: business.phoneHref.replace("tel:", ""),
+      },
       serviceUrl: business.bookingUrl,
     },
   };
@@ -267,8 +276,8 @@ export function townFaqs(town: Town) {
 
 export const homeFaqs = [
   {
-    q: "Do you only cover Pulborough?",
-    a: `No. Pulborough is in our name, but ${business.name} covers the whole of ${business.region} — Horsham, Chichester, Worthing, Arundel, Petworth, Storrington, Billingshurst and everywhere in between — and we will drive you to any destination on the UK mainland.`,
+    q: "Do you only cover Portsmouth?",
+    a: `${business.name} covers Portsmouth, Hampshire and surrounding areas, and we will drive you to any destination on the UK mainland.`,
   },
   {
     q: "How do I book a taxi?",
@@ -280,7 +289,7 @@ export const homeFaqs = [
   },
   {
     q: "How much is a taxi to Gatwick?",
-    a: "Gatwick is our most common run — around 50 minutes from Pulborough and about 30 from Horsham. We quote a fixed price for the journey before you travel: no meter, and no extra charge if your flight lands late. Call or book online for a price.",
+    a: "We provide fixed-price airport transfers from Portsmouth to Gatwick, Heathrow, Southampton and other major UK airports. Call or book online for a price before you travel.",
   },
   {
     q: "Do you track flights for airport pickups?",

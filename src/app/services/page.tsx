@@ -10,7 +10,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = {
   title: "Our Services — Taxi, Airport, Executive & Accessible Travel",
-  description: `All ${services.length} services from ${business.name}, covering the whole of West Sussex: airport transfers, corporate accounts, wheelchair accessible taxis, minibuses, weddings, executive travel, couriers and more. Call ${business.phone}.`,
+  description: `All ${services.length} services from ${business.name}, covering Portsmouth and Hampshire: airport transfers, corporate accounts, wheelchair accessible taxis, minibuses, weddings, executive travel, couriers and more. Call ${business.phone}.`,
   alternates: { canonical: "/services" },
 };
 
@@ -39,7 +39,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="SERVICES"
         photo="carMpvFront"
-        title="Everything we do, right across West Sussex"
+        title="Everything we do across Portsmouth and Hampshire"
         lede={`${services.length} services, one office and one number. If what you need is not listed, ring us anyway — most unusual requests turn out to be something we already do.`}
         trail={[
           { name: "Home", path: "/" },

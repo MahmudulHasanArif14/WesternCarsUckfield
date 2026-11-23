@@ -49,7 +49,7 @@ export default async function OpengraphImage() {
           <img src={logoSrc} width={104} height={104} alt="" />
           <div style={col}>
             <div style={{ display: "flex", fontSize: 40, fontWeight: 700 }}>
-              Western Cars
+              {business.name}
             </div>
             <div
               style={{
@@ -84,7 +84,7 @@ export default async function OpengraphImage() {
               marginTop: 8,
             }}
           >
-            across West Sussex
+            across Portsmouth and Hampshire
           </div>
           <div
             style={{
@@ -113,7 +113,7 @@ export default async function OpengraphImage() {
             {business.phone}
           </div>
           <div style={{ display: "flex", fontSize: 24, color: "#C6CBD2" }}>
-            westerncarspulborough.co.uk
+            westerncarsportsmouth.co.uk
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { business, copyrightYear, services } from "@/lib/business";
-import { MailIcon, PhoneIcon, WhatsAppIcon } from "./ui";
+import { PhoneIcon, WhatsAppIcon } from "./ui";
 
 /* ─────────────────────────────────────────────────────────────
    SiteFooter — navy, three columns: about · quick links · contact,
@@ -9,6 +9,8 @@ import { MailIcon, PhoneIcon, WhatsAppIcon } from "./ui";
 
 const quickLinks = [
   { href: business.bookingUrl, label: "Book Now", external: true },
+  { href: business.googleProfileUrl, label: "Google Business Profile", external: true },
+  { href: business.trustpilotUrl, label: "Trustpilot", external: true },
   { href: "/services", label: "Our Taxi Services" },
   { href: "/services/airport-transfers", label: "Airport Transfers" },
   { href: "/areas/pulborough", label: "Pulborough Taxis" },
@@ -33,8 +35,8 @@ export function SiteFooter() {
         <div>
           <FooterHeading>About Western Cars</FooterHeading>
           <p className="text-sm leading-relaxed opacity-80">
-            {business.name} provides licensed taxi and private hire across the
-            whole of {business.region} — not just {business.base}. Specialising
+            {business.name} provides taxi and private hire across
+            {business.region}. Specialising
             in fixed-price airport transfers to Gatwick, Heathrow, Luton,
             Stansted and Southampton, alongside local journeys, minibus and
             group travel, wheelchair accessible vehicles, executive cars and
@@ -94,19 +96,11 @@ export function SiteFooter() {
                 WhatsApp: {business.whatsapp}
               </a>
             </div>
-            <div className="flex items-start gap-2">
-              <MailIcon className="mt-0.5 h-4 w-4 shrink-0" />
-              <a
-                href={business.emailHref}
-                className="rounded-sm break-all transition-opacity duration-150 ease-standard hover:opacity-100 hover:underline"
-              >
-                E: {business.email}
-              </a>
-            </div>
           </address>
 
           <p className="mt-4 text-sm opacity-80">
-            {business.base}, {business.addressRegion} · Open {business.hours}
+            {business.addressStreet}, {business.base}, {business.postalCode} ·
+            Open {business.hours}
           </p>
         </div>
       </div>

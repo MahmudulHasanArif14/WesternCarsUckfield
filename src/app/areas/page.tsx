@@ -12,8 +12,8 @@ import type { PhotoKey } from "@/lib/photos";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = {
-  title: "Taxi Service Across West Sussex — Towns & Villages We Cover",
-  description: `${business.name} covers the whole of West Sussex — Horsham, Chichester, Worthing, Arundel, Petworth, Storrington, Billingshurst and Pulborough — with fixed-price airport transfers to anywhere in the UK. Call ${business.phone}.`,
+  title: "Taxi Service Across Portsmouth & Hampshire",
+  description: `${business.name} provides taxi and private hire across Portsmouth, Hampshire and surrounding areas, with fixed-price airport transfers to major UK airports. Call ${business.phone}.`,
   alternates: { canonical: "/areas" },
 };
 
@@ -34,9 +34,9 @@ export default function AreasPage() {
 
       <PageHero
         eyebrow="COVERAGE"
-        photo="downs"
-        title={`A West Sussex taxi firm, covering the whole county`}
-        lede="Pulborough is in our name, not the edge of our map. We pick up across West Sussex — from Horsham down to Worthing, from Chichester across to Haywards Heath — and we will drive you anywhere on the UK mainland."
+        photo="carEstate"
+        title="A Portsmouth taxi firm, covering the surrounding area"
+        lede="We pick up across Portsmouth, Hampshire and nearby towns, and we will drive you anywhere on the UK mainland. Book a local journey, airport transfer or private hire vehicle online or by phone."
         trail={[
           { name: "Home", path: "/" },
           { name: "Areas we cover", path: "/areas" },
@@ -151,20 +151,20 @@ export default function AreasPage() {
               title="Journeys we make week in, week out"
               lede="Knowing the route matters: where the drop-off has moved to, which approach avoids the worst of it, how much earlier you really need to leave."
             />
-            <Figure photo="arundel" ratio="wide" className="mt-7" />
+            <Figure photo="carExecutive" ratio="wide" className="mt-7" />
           </div>
           <CheckList
             className="sm:grid-cols-2"
             items={[
               "Gatwick Airport, both terminals",
               "Heathrow Airport, all terminals",
-              "Pulborough, Horsham and Arundel stations",
+              "Portsmouth, Havant and Fareham stations",
               "Central London and the City",
               "Southampton cruise terminals",
               "Goodwood and Fontwell racecourses",
-              "Glyndebourne and Chichester Festival Theatre",
-              "Brighton, Worthing and the coast",
-              "St Richard's and Worthing hospitals",
+              "Portsmouth Guildhall and local venues",
+              "Southampton, Chichester and the south coast",
+              "Queen Alexandra and Portsmouth hospitals",
               "Universities across the South",
             ]}
           />

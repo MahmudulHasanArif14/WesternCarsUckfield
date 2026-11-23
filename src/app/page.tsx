@@ -28,8 +28,8 @@ import {
 import { faqSchema, homeFaqs, townListSchema } from "@/lib/schema";
 
 export const metadata = {
-  title: `Taxi in West Sussex | Airport Transfers & Private Hire`,
-  description: `Licensed taxi and private hire covering the whole of West Sussex — Horsham, Chichester, Worthing, Arundel, Pulborough and beyond. Fixed-price Gatwick and Heathrow transfers, minibuses, wheelchair accessible vehicles and executive cars, ${business.hours}. Book online or call ${business.phone}.`,
+  title: `Pulborough Taxis | Airport Transfers & Private Hire`,
+  description: `Western Cars Pulborough provides taxi and private hire services across Pulborough and Hampshire, with fixed-price airport transfers, local taxis, minibuses and accessible vehicles. Book online or call ${business.phone}.`,
   alternates: { canonical: "/" },
 };
 
@@ -105,7 +105,9 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(homeFaqs)) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema(homeFaqs)),
+        }}
       />
       <script
         type="application/ld+json"
@@ -164,7 +166,6 @@ export default function HomePage() {
                   ["Hours", business.hours],
                   ["Phone", business.phone],
                   ["WhatsApp", business.whatsapp],
-                  ["Email", business.email],
                   ["Payment", "Cash, card and business accounts"],
                 ].map(([k, v]) => (
                   <div key={k}>
@@ -216,10 +217,10 @@ export default function HomePage() {
             <HeadingDivider tone="light" align="left" />
             <p className="mt-5 mb-6 text-sm leading-relaxed text-surface/80">
               You can always book a car through our website, by email or on the
-              phone. You can also book from our free iPhone and Android app:
-              set your pickup and destination, see the price before you
-              confirm, and track the car on its way to you. Download it from
-              either store, or use the booking page in your mobile browser.
+              phone. You can also book from our free iPhone and Android app: set
+              your pickup and destination, see the price before you confirm, and
+              track the car on its way to you. Download it from either store, or
+              use the booking page in your mobile browser.
             </p>
             <AppBadges appUrl={business.appUrl} />
           </div>
@@ -282,7 +283,10 @@ export default function HomePage() {
         <p className="mb-6 text-sm text-surface/90">
           If your area is not listed, contact us and we will be happy to
           accommodate you —{" "}
-          <Link href="/areas" className="rounded-sm underline hover:opacity-100">
+          <Link
+            href="/areas"
+            className="rounded-sm underline hover:opacity-100"
+          >
             see our full coverage
           </Link>{" "}
           or{" "}
@@ -339,6 +343,53 @@ export default function HomePage() {
             <BookNowIcon />
             Book a transfer
           </ButtonLink>
+        </div>
+      </Section>
+
+      {/* ───────── Reviews & location ───────── */}
+      <Section>
+        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
+          <div className="rounded-lg border border-line bg-surface p-6 shadow-sm md:p-8">
+            <h2 className="text-2xl font-bold md:text-3xl">
+              Leave us a review
+            </h2>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
+              Used Western Cars Portsmouth recently? Share your experience on
+              Google or Trustpilot. Customer feedback helps local passengers
+              choose a taxi and helps us improve our service.
+            </p>
+            <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              <ButtonLink
+                href={business.googleReviewUrl}
+                variant="primary"
+                size="lg"
+              >
+                Review on Google
+              </ButtonLink>
+              <ButtonLink
+                href={business.trustpilotUrl}
+                variant="outline"
+                size="lg"
+              >
+                Review on Trustpilot
+              </ButtonLink>
+            </div>
+            <p className="mt-5 text-xs text-muted">
+              Google review opens in a new tab. Trustpilot opens in a new tab.
+            </p>
+          </div>
+
+          <div className="overflow-hidden rounded-lg border border-line bg-mist shadow-sm">
+            <iframe
+              title={`Map showing ${business.name} at ${business.addressStreet}, ${business.addressLocality}`}
+              src={business.mapEmbedUrl}
+              width="100%"
+              height="420"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block border-0"
+            />
+          </div>
         </div>
       </Section>
 

@@ -10,8 +10,8 @@ import { photoCredits } from "@/lib/photos";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = {
-  title: "About Us — Licensed Taxi & Private Hire Across West Sussex",
-  description: `${business.name} is a licensed taxi and private hire operator covering the whole of West Sussex — Horsham, Chichester, Worthing, Arundel, Pulborough and beyond — ${business.hours}.`,
+  title: "About Western Cars Portsmouth | Taxi & Private Hire",
+  description: `${business.name} provides taxi and private hire services across Portsmouth and Hampshire, including airport transfers, local journeys and executive travel.`,
   alternates: { canonical: "/about" },
 };
 
@@ -52,7 +52,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="ABOUT US"
         photo="carExecutive"
-        title="A West Sussex taxi firm, run the way a local firm should be"
+        title="A Portsmouth taxi firm, run the way a local firm should be"
         lede={`${business.name} is a licensed taxi and private hire operator covering the whole of ${business.region}. We started in ${business.base} and kept the name, but the map is the county — everything from a two-minute run to the station to multi-day executive bookings, ${business.hours}.`}
         trail={[
           { name: "Home", path: "/" },
@@ -97,10 +97,9 @@ export default function AboutPage() {
             <dl className="mt-4 grid gap-4">
               {[
                 ["Covering", `All of ${business.region}`],
-                ["Office", business.base],
+                ["Office", `${business.addressStreet}, ${business.base}, ${business.postalCode}`],
                 ["Available", business.hours],
                 ["Phone", business.phone],
-                ["Email", business.email],
                 ["WhatsApp", business.whatsapp],
                 ["Payment", "Cash, card, or monthly account"],
               ].map(([k, v]) => (
@@ -165,7 +164,7 @@ export default function AboutPage() {
           <SectionHead
             eyebrow="PHOTOGRAPHY"
             title="About the photographs on this site"
-            lede="These are freely licensed photographs of real West Sussex places. They are not pictures of our own vehicles, drivers or customers."
+            lede="These are freely licensed photographs of local places. They are not pictures of our own vehicles, drivers or customers."
           />
           <ul className="mt-8 grid gap-2 text-xs text-muted sm:grid-cols-2 lg:grid-cols-3">
             {photoCredits.map((c) => (
