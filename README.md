@@ -175,3 +175,5 @@ palette contains no error color, so form validation uses `#b3261e`
 Contrast: `--color-accent` (`#3D58A4`, 6.1:1 on white) is used for text and
 links. `--color-accent-bright` (`#1864DC`, 4.6:1 with white text) is used for
 button fills and large text only, where AA applies at the lower threshold.
+#   W e s t e r n C a r s P o r t s m o u t h  
+ 
