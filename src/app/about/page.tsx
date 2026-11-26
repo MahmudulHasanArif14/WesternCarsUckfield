@@ -10,27 +10,27 @@ import { photoCredits } from "@/lib/photos";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = {
-  title: "About Western Cars Portsmouth | Taxi & Private Hire",
-  description: `${business.name} provides taxi and private hire services across Portsmouth and Hampshire, including airport transfers, local journeys and executive travel.`,
+  title: "About Western Cars Uckfield",
+  description: `${business.name} provides local taxi journeys in Uckfield and Gatwick Airport transfers. Available ${business.hours}.`,
   alternates: { canonical: "/about" },
 };
 
 const values = [
   {
-    title: "We quote, then we stick to it",
-    body: "The price you are given is the price you pay. Traffic, a delayed flight or a longer wait than expected is our problem to absorb, not a line added to your fare at the end.",
+    title: "Local Uckfield journeys",
+    body: "Arrange a taxi journey in Uckfield and the surrounding local area.",
   },
   {
-    title: "We turn up early",
-    body: "Arriving on time means arriving a few minutes before. On airport runs and anything with a deadline, your driver is outside before the time you asked for.",
+    title: "Gatwick Airport transfers",
+    body: "Book a taxi transfer between Uckfield and Gatwick Airport.",
   },
   {
-    title: "We tell you the truth about the vehicle",
-    body: "If eight people and eight suitcases will not fit in one minibus, we say so when you book rather than at the kerb on the morning of your flight.",
+    title: "Vehicle options",
+    body: "Choose from saloon, estate and MPV vehicles, including 6-, 7- and 8-seat options.",
   },
   {
-    title: "One number, a person on the end of it",
-    body: "No app queue and no chatbot. Ring the office and somebody who knows the roads and the drivers picks up.",
+    title: "Available around the clock",
+    body: `Our taxi service is available ${business.hours}.`,
   },
 ];
 
@@ -51,9 +51,9 @@ export default function AboutPage() {
 
       <PageHero
         eyebrow="ABOUT US"
-        photo="carExecutive"
-        title="A Portsmouth taxi firm, run the way a local firm should be"
-        lede={`${business.name} is a licensed taxi and private hire operator covering the whole of ${business.region}. We started in ${business.base} and kept the name, but the map is the county — everything from a two-minute run to the station to multi-day executive bookings, ${business.hours}.`}
+        photo="carMpvFront"
+        title={`${business.name} — local taxis and Gatwick transfers`}
+        lede={`We provide local taxi journeys in ${business.base} and the surrounding area, as well as transfers to Gatwick Airport. Book online, by phone, text or app. Our service is available ${business.hours}.`}
         trail={[
           { name: "Home", path: "/" },
           { name: "About", path: "/about" },
@@ -71,24 +71,18 @@ export default function AboutPage() {
         <div className="grid gap-9 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
           <div className="grid gap-6">
             <p className="text-base">
-              Most of our work comes from people who have used us before, or who
-              were told about us by somebody who has. That shapes how we
-              operate: a firm that depends on the same few thousand households
-              and businesses cannot afford to be late, vague about price, or
-              unreachable at six in the morning.
+              Western Cars Uckfield provides taxi journeys for passengers in
+              Uckfield and the surrounding local area. Gatwick Airport
+              transfers can also be arranged.
             </p>
             <p className="text-base">
-              We run a mixed fleet on purpose. A saloon is right for the
-              station and wrong for four people flying long-haul; an eight
-              seater is right for a group and wrong for one passenger with a
-              wheelchair. Matching the vehicle to the journey is most of the job,
-              and it starts with asking you the right questions when you book.
+              Vehicle options include saloon, estate and MPV cars, including
+              6-, 7- and 8-seat choices. Contact us when booking to discuss
+              which vehicle best suits your journey.
             </p>
             <p className="text-base">
-              Alongside the everyday local work we hold corporate accounts,
-              handle wedding and event transport, run same-day courier jobs, and
-              take wheelchair accessible and pet-friendly bookings as standard
-              rather than as a favour.
+              You can book online, by phone, text or app. The service is
+              available 24 hours a day, seven days a week.
             </p>
           </div>
 
@@ -96,12 +90,12 @@ export default function AboutPage() {
             <h2 className="text-lg font-bold">The essentials</h2>
             <dl className="mt-4 grid gap-4">
               {[
-                ["Covering", `All of ${business.region}`],
-                ["Office", `${business.addressStreet}, ${business.base}, ${business.postalCode}`],
+                ["Service area", business.region],
                 ["Available", business.hours],
                 ["Phone", business.phone],
                 ["WhatsApp", business.whatsapp],
-                ["Payment", "Cash, card, or monthly account"],
+                ["Vehicles", "Saloon, estate and MPV; 6-, 7- and 8-seat options"],
+                ["Booking", "Online, phone, text or app"],
               ].map(([k, v]) => (
                 <div
                   key={k}
@@ -120,8 +114,8 @@ export default function AboutPage() {
 
       <Section ground="mist">
         <SectionHead
-          eyebrow="HOW WE WORK"
-          title="Four things we do not compromise on"
+          eyebrow="WHAT YOU CAN BOOK"
+          title="Local journeys, Gatwick transfers and vehicle options"
         />
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
           {values.map((v) => (
@@ -139,20 +133,18 @@ export default function AboutPage() {
       <Section>
         <div className="grid gap-9 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <SectionHead
-            eyebrow="LICENSING AND SAFETY"
-            title="The boring details that matter"
-            lede="Private hire is a regulated trade. Here is what that means in practice for a journey you book with us."
+            eyebrow="BOOKING"
+            title="Ways to arrange your journey"
+            lede="Choose the booking method that suits you."
           />
-          <CheckList
-            items={[
-              "Licensed private hire operator",
-              "Every driver licensed and background-checked",
-              "Vehicles inspected to local authority standard",
-              "Full private hire insurance on every journey",
-              "Pre-booked journeys only — as the licence requires",
-              "Child seats and boosters available on request",
-            ]}
-          />
+            <CheckList
+              items={[
+                "Book online",
+                `Call ${business.phone}`,
+                `Text ${business.phone}`,
+                "Book through the app",
+              ]}
+            />
         </div>
       </Section>
 
@@ -162,9 +154,9 @@ export default function AboutPage() {
       {photoCredits.length > 0 ? (
         <Section ground="mist">
           <SectionHead
-            eyebrow="PHOTOGRAPHY"
-            title="About the photographs on this site"
-            lede="These are freely licensed photographs of local places. They are not pictures of our own vehicles, drivers or customers."
+            eyebrow="PHOTOGRAPHY CREDITS"
+            title="Image attribution"
+            lede="The following externally credited images are used under their listed licences."
           />
           <ul className="mt-8 grid gap-2 text-xs text-muted sm:grid-cols-2 lg:grid-cols-3">
             {photoCredits.map((c) => (
@@ -202,8 +194,8 @@ export default function AboutPage() {
             Try us on your next journey
           </h2>
           <p className="mt-3 max-w-[620px] text-base text-muted">
-            Start with something small — a station run or an appointment. If we
-            get that right, you will know who to call for the airport.
+            Book online, or call or text {business.phone} to discuss a local
+            journey or Gatwick transfer.
           </p>
           <CtaGroup
             className="mt-7"

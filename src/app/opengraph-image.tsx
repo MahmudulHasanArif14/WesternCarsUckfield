@@ -84,7 +84,7 @@ export default async function OpengraphImage() {
               marginTop: 8,
             }}
           >
-            across Portsmouth and Hampshire
+            in Uckfield and the surrounding area
           </div>
           <div
             style={{
@@ -94,7 +94,7 @@ export default async function OpengraphImage() {
               marginTop: 24,
             }}
           >
-            Fixed-price airport transfers · Available {business.hours}
+            Local taxis · Gatwick transfers · Available {business.hours}
           </div>
         </div>
 
@@ -113,7 +113,7 @@ export default async function OpengraphImage() {
             {business.phone}
           </div>
           <div style={{ display: "flex", fontSize: 24, color: "#C6CBD2" }}>
-            westerncarsportsmouth.co.uk
+            {new URL(business.url).hostname}
           </div>
         </div>
       </div>

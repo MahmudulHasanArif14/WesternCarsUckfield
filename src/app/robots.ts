@@ -4,7 +4,7 @@ import { business } from "@/lib/business";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: `${business.url}/sitemap.xml`,
-    host: business.url,
+    sitemap: new URL("/sitemap.xml", business.url).toString(),
+    host: new URL(business.url).origin,
   };
 }

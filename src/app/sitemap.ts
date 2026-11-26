@@ -16,19 +16,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticPages.map(({ path, priority }) => ({
-      url: `${business.url}${path}`,
+      url: new URL(path, business.url).toString(),
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority,
     })),
     ...services.map((s) => ({
-      url: `${business.url}/services/${s.slug}`,
+      url: new URL(`/services/${s.slug}`, business.url).toString(),
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
     ...towns.map((t) => ({
-      url: `${business.url}/areas/${t.slug}`,
+      url: new URL(`/areas/${t.slug}`, business.url).toString(),
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.8,

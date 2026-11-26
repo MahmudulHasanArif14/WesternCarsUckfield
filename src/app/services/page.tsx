@@ -9,16 +9,16 @@ import { allCategories, business, serviceGroups, services } from "@/lib/business
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = {
-  title: "Our Services — Taxi, Airport, Executive & Accessible Travel",
-  description: `All ${services.length} services from ${business.name}, covering Portsmouth and Hampshire: airport transfers, corporate accounts, wheelchair accessible taxis, minibuses, weddings, executive travel, couriers and more. Call ${business.phone}.`,
+  title: "Taxi Services in Uckfield | Local Taxis & Gatwick Transfers",
+  description: `${business.name} offers local taxi journeys in Uckfield and transfers to Gatwick Airport. Available ${business.hours}. Call ${business.phone}.`,
   alternates: { canonical: "/services" },
 };
 
 const groupBlurbs: Record<string, string> = {
-  Travel: "The journeys we run most — airports, stations, long runs and local trips.",
-  Business: "Account travel, executive cars and same-day courier work for employers.",
-  Occasions: "Weddings, race days, concerts and anything where timing matters more than usual.",
-  Specialist: "Journeys that need a particular vehicle or a particular kind of care.",
+  Travel: "Local taxi journeys in Uckfield and transfers to Gatwick Airport.",
+  Business: "",
+  Occasions: "",
+  Specialist: "",
 };
 
 export default function ServicesPage() {
@@ -39,8 +39,8 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="SERVICES"
         photo="carMpvFront"
-        title="Everything we do across Portsmouth and Hampshire"
-        lede={`${services.length} services, one office and one number. If what you need is not listed, ring us anyway — most unusual requests turn out to be something we already do.`}
+        title="Taxi services in Uckfield"
+        lede={`Book local taxi journeys in Uckfield or a transfer to Gatwick Airport. Contact us on ${business.phone} if you have a question about a journey.`}
         trail={[
           { name: "Home", path: "/" },
           { name: "Services", path: "/services" },

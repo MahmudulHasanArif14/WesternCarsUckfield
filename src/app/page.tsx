@@ -28,75 +28,50 @@ import {
 import { faqSchema, homeFaqs, townListSchema } from "@/lib/schema";
 
 export const metadata = {
-  title: `Pulborough Taxis | Airport Transfers & Private Hire`,
-  description: `Western Cars Pulborough provides taxi and private hire services across Pulborough and Hampshire, with fixed-price airport transfers, local taxis, minibuses and accessible vehicles. Book online or call ${business.phone}.`,
+  title: `Uckfield Taxis & Gatwick Transfers`,
+  description: `Book a local taxi in Uckfield or a transfer to Gatwick Airport with Western Cars Uckfield. Available 24 hours. Call or text ${business.phone}.`,
   alternates: { canonical: "/" },
 };
 
-/** The long-form "welcome" column, as headed paragraphs. */
 const welcome = [
   {
-    h: `Taxi service for ${business.base} and all of ${business.region}`,
-    p: `${business.name} provides licensed private hire across ${business.region} and beyond. Need a railway station, a hospital, a hotel or an airport? Our transfers run to every major UK airport, Gatwick and Heathrow most of all, and we will drive you anywhere on the UK mainland.`,
+    h: `Local taxis in ${business.base}`,
+    p: `${business.name} provides local taxi journeys in Uckfield and the surrounding local area.`,
   },
   {
-    h: "Book a London airport transfer",
-    p: "Whether you are travelling as a business or a private client, we cover all the capital's airports — London City, Gatwick and Heathrow — as well as Luton and Stansted further out. Whatever you need, we have the vehicle to suit it, so you travel in comfort.",
+    h: "Gatwick Airport transfers",
+    p: "We take bookings for taxi journeys between Uckfield and Gatwick Airport. Use the online booking service, call or text us, or book through the app.",
   },
   {
-    h: "Our vehicles",
-    p: "An extensive fleet of saloons and estates alongside six, seven and eight seat people carriers. The line-up includes wheelchair accessible vehicles with rear ramp access and four-point restraints.",
+    h: "Vehicle options",
+    p: "Choose from saloon, estate and MPV vehicles, including 6-, 7- and 8-seat options. Contact us when booking to discuss the right vehicle for your trip.",
   },
   {
-    h: "Fully vetted drivers",
-    p: "Our drivers are dependable, friendly professionals who have been through a thorough vetting process, so you can count on a hassle-free, safe journey wherever you are going.",
-  },
-  {
-    h: "Ask for your favourite driver",
-    p: "Some of our customers get to know their driver and prefer to travel with the same one each time. Depending on availability, we will allocate your preferred driver for every trip.",
-  },
-  {
-    h: `24 hour taxi service for ${business.region}`,
-    p: `We operate ${business.hours}, so we are there whenever you need us. We take bookings at short notice and charge the same rates whatever the time, day or night, including bank holidays, Christmas and New Year.`,
-  },
-  {
-    h: "Fixed prices, set before you travel",
-    p: "We base our prices on vehicle type and miles travelled — nothing else. Fixed fares apply to a wide range of destinations, including Gatwick, Heathrow, Stansted and Luton airport transfers, and parking charges are already included.",
-  },
-  {
-    h: "Book online, by WhatsApp or by phone",
-    p: `We like to be as flexible as possible. Book online at our web booker, call ${business.phone}, or message us on WhatsApp. Cash and card are accepted in every vehicle, and local organisations can set up a business account billed monthly.`,
-  },
-  {
-    h: "Group bookings",
-    p: "If a group of you are going somewhere, one vehicle beats several cars: you travel together, nobody drives, and nobody worries about the last train. We cover everything from school runs to hen parties and wedding transport.",
-  },
-  {
-    h: "Customer satisfaction",
-    p: "We are a customer-focused business and determined that every passenger is happy with the service we provide. Get in touch today and make your booking with confidence.",
+    h: "Book at any time",
+    p: `Our taxi service is available ${business.hours}. Book online, by phone, text or app.`,
   },
 ];
 
 const whyUs = [
   {
     icon: <ShieldIcon />,
-    title: "Licensed and fully insured",
-    body: "A licensed private hire operator with licensed drivers and vehicles inspected to the standard the local authority requires. Competitive rates, quoted up front.",
+    title: "Uckfield local service",
+    body: "Book local taxi journeys in Uckfield and the surrounding area.",
   },
   {
     icon: <ClockIcon />,
     title: "24/7 taxi service",
-    body: `Our cars run ${business.hours}. A 4am airport run or a midnight pickup is routine work, and we take any comment or complaint personally.`,
+    body: `Western Cars Uckfield is available ${business.hours}.`,
   },
   {
     icon: <CarIcon />,
-    title: "Every kind of journey",
-    body: "Saloons, estates, 6–8 seat minibuses, wheelchair accessible vehicles, executive cars and wedding hire — one operator, one standard.",
+    title: "Vehicle choice",
+    body: "Saloon, estate and MPV vehicles, including 6-, 7- and 8-seat options.",
   },
   {
     icon: <PlaneIcon />,
-    title: "Flight-tracked transfers",
-    body: "Your driver watches your inbound flight, so an early landing or a two-hour delay costs you nothing extra. Parking is included in the quoted price.",
+    title: "Gatwick transfers",
+    body: "Arrange a taxi from Uckfield to Gatwick Airport using our online booking service, by phone, text or app.",
   },
 ];
 
@@ -142,12 +117,12 @@ export default function HomePage() {
                 >
                   {business.phone}
                 </a>
-                , book online in under a minute, or{" "}
+                , book online through our booking service, or{" "}
                 <Link
                   href="/book"
                   className="rounded-sm font-bold text-primary hover:underline"
                 >
-                  request a written quote
+                  send an enquiry
                 </Link>
                 .
               </p>
@@ -160,13 +135,14 @@ export default function HomePage() {
               <h3 className="text-base font-bold">Key facts</h3>
               <dl className="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
                 {[
-                  ["Who", business.legalName],
+                  ["Who", business.name],
                   ["Where", `${business.base}, ${business.addressRegion}`],
                   ["Covering", business.region],
                   ["Hours", business.hours],
                   ["Phone", business.phone],
                   ["WhatsApp", business.whatsapp],
-                  ["Payment", "Cash, card and business accounts"],
+                  ["Vehicles", "Saloon, estate and MPV; 6-, 7- and 8-seat options"],
+                  ["Booking", "Online, phone, text or app"],
                 ].map(([k, v]) => (
                   <div key={k}>
                     <dt className="text-xs font-semibold tracking-wide text-muted uppercase">
@@ -184,9 +160,9 @@ export default function HomePage() {
       {/* ───────── Services ───────── */}
       <Section ground="mist" id="our-services">
         <SectionHead
-          title="One operator for every kind of journey"
+          title="Local taxis and Gatwick transfers"
           eyebrow="What we do"
-          lede="From a two-minute run to the station to a multi-day executive booking, it is the same office, the same standards and the same fixed-price promise."
+          lede="Choose a local taxi journey in Uckfield or arrange a transfer to Gatwick Airport."
         />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featuredServices.map((s) => (
@@ -212,24 +188,22 @@ export default function HomePage() {
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[1.2fr_0.8fr]">
           <div>
             <h2 className="mb-4 text-2xl font-bold text-surface uppercase md:text-3xl">
-              Download our smartphone app
+              Book your taxi your way
             </h2>
             <HeadingDivider tone="light" align="left" />
             <p className="mt-5 mb-6 text-sm leading-relaxed text-surface/80">
-              You can always book a car through our website, by email or on the
-              phone. You can also book from our free iPhone and Android app: set
-              your pickup and destination, see the price before you confirm, and
-              track the car on its way to you. Download it from either store, or
-              use the booking page in your mobile browser.
+              Book online, by phone, text or through the Western Cars app.
+              Choose the option that works for your journey and contact us if
+              you need help with a vehicle choice.
             </p>
             <AppBadges appUrl={business.appUrl} />
           </div>
           <div className="grid gap-4">
             {[
-              ["Set your pickup and destination", "No call needed"],
-              ["See the fixed price first", "Before you confirm"],
-              ["Track your car", "Live, on the way to you"],
-              ["Save your regular journeys", "Rebook in two taps"],
+              ["Book online", "Through our booking service"],
+              ["Call or text", business.phone],
+              ["Use the app", "iPhone and Android"],
+              ["Ask about a vehicle", "Saloon, estate or MPV"],
             ].map(([t, s]) => (
               <div
                 key={t}
@@ -246,12 +220,11 @@ export default function HomePage() {
       {/* ───────── Service areas band ───────── */}
       <Section ground="primary">
         <h2 className="text-2xl font-bold text-surface md:text-3xl">
-          Our taxi service areas
+        Our taxi service area
         </h2>
         <HeadingDivider tone="light" align="left" />
         <p className="mt-5 mb-5 text-sm text-surface/90">
-          {business.name} provides reliable taxi and private hire services
-          across {business.region}. We proudly serve the following locations:
+          {business.name} provides taxi journeys in {business.region}.
         </p>
         <ul className="mb-6 grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-3 md:grid-cols-4">
           {areas.map((a) => (
@@ -265,7 +238,7 @@ export default function HomePage() {
         </ul>
 
         <h3 className="mt-8 mb-3 text-base font-bold text-surface">
-          Towns with their own page
+          Local taxi service
         </h3>
         <ul className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {towns.map((t) => (
@@ -281,8 +254,8 @@ export default function HomePage() {
         </ul>
 
         <p className="mb-6 text-sm text-surface/90">
-          If your area is not listed, contact us and we will be happy to
-          accommodate you —{" "}
+          If your pickup is outside the area listed, contact us to check
+          availability —{" "}
           <Link
             href="/areas"
             className="rounded-sm underline hover:opacity-100"
@@ -314,16 +287,16 @@ export default function HomePage() {
               </FeatureRow>
             ))}
           </div>
-          <Figure photo="carExecutive" ratio="card" />
+          <Figure photo="carMpvFront" ratio="card" />
         </div>
       </Section>
 
       {/* ───────── Airports ───────── */}
       <Section ground="mist">
         <SectionHead
-          title="Every major UK airport, flight-tracked"
+          title="Taxi transfers to Gatwick Airport"
           eyebrow="Airport transfers"
-          lede="Meet and greet in arrivals, or kerbside if you would rather go straight to the car. Parking charges are included in the fixed price."
+          lede="Arrange a taxi journey from Uckfield to Gatwick Airport. Contact us or use the online booking service to plan your trip."
         />
         <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {airports.map((a) => (
@@ -354,7 +327,7 @@ export default function HomePage() {
               Leave us a review
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-              Used Western Cars Portsmouth recently? Share your experience on
+              Used Western Cars Uckfield recently? Share your experience on
               Google or Trustpilot. Customer feedback helps local passengers
               choose a taxi and helps us improve our service.
             </p>
@@ -381,7 +354,7 @@ export default function HomePage() {
 
           <div className="overflow-hidden rounded-lg border border-line bg-mist shadow-sm">
             <iframe
-              title={`Map showing ${business.name} at ${business.addressStreet}, ${business.addressLocality}`}
+              title={`Map showing ${business.name} in ${business.addressLocality}`}
               src={business.mapEmbedUrl}
               width="100%"
               height="420"
@@ -398,7 +371,7 @@ export default function HomePage() {
         <SectionHead
           title="Before you book"
           eyebrow="Frequently asked questions"
-          lede="If your question is not here, ring the office — somebody will answer."
+          lede={`If your question is not here, call or text ${business.phone}.`}
         />
         <div className="mx-auto mt-10 max-w-3xl">
           <FAQAccordion items={homeFaqs} />
@@ -412,9 +385,8 @@ export default function HomePage() {
             Need a car? Book it now.
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-surface/90">
-            Book online in under a minute, or ring us and we will give you a
-            fixed price on the spot. For anything time-critical, book ahead and
-            we will be outside before you need to leave.
+            Book online or call or text us on {business.phone}. You can also
+            arrange a journey through the app.
           </p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ButtonLink href={business.bookingUrl} variant="onBand" size="lg">
@@ -434,7 +406,7 @@ export default function HomePage() {
           <p className="mt-5 text-sm text-surface/80">
             Or{" "}
             <Link href="/book" className="rounded-sm font-bold underline">
-              request a written quote
+              send an enquiry
             </Link>
             .
           </p>

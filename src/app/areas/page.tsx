@@ -12,8 +12,8 @@ import type { PhotoKey } from "@/lib/photos";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = {
-  title: "Taxi Service Across Portsmouth & Hampshire",
-  description: `${business.name} provides taxi and private hire across Portsmouth, Hampshire and surrounding areas, with fixed-price airport transfers to major UK airports. Call ${business.phone}.`,
+  title: "Uckfield Taxi Service Area",
+  description: `${business.name} provides local taxi journeys in Uckfield and the surrounding local area, plus Gatwick Airport transfers. Call ${business.phone}.`,
   alternates: { canonical: "/areas" },
 };
 
@@ -35,8 +35,8 @@ export default function AreasPage() {
       <PageHero
         eyebrow="COVERAGE"
         photo="carEstate"
-        title="A Portsmouth taxi firm, covering the surrounding area"
-        lede="We pick up across Portsmouth, Hampshire and nearby towns, and we will drive you anywhere on the UK mainland. Book a local journey, airport transfer or private hire vehicle online or by phone."
+        title="Taxi service in Uckfield and the surrounding area"
+        lede={`Book a local taxi journey in Uckfield or a transfer to Gatwick Airport. Call or text ${business.phone}, book online or use the app.`}
         trail={[
           { name: "Home", path: "/" },
           { name: "Areas we cover", path: "/areas" },
@@ -52,9 +52,9 @@ export default function AreasPage() {
 
       <Section>
         <SectionHead
-          eyebrow="TOWNS"
-          title="Where we work, town by town"
-          lede="Each of these has its own page with typical journey times, the places nearby we also cover, and the kind of work we do there."
+          eyebrow="LOCAL SERVICE"
+          title="Taxi journeys in Uckfield"
+          lede={`We serve Uckfield and the surrounding local area. Contact us to check whether a pickup is within our service area.`}
         />
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {towns.map((town) => (
@@ -89,28 +89,30 @@ export default function AreasPage() {
         </div>
       </Section>
 
-      <Section ground="mist">
-        <SectionHead
-          eyebrow="EVERYWHERE ELSE"
-          title="And the rest of the county"
-          lede="No page of their own yet, but all covered on the same terms and the same number. If your village is not listed it is almost certainly still us you want."
-        />
-        <ul className="mt-8 flex flex-wrap gap-2">
-          {otherAreas.map((a) => (
-            <li
-              key={a}
-              className="rounded-lg border border-line bg-surface px-3 py-2 text-sm"
-            >
-              {a}
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {otherAreas.length > 0 ? (
+        <Section ground="mist">
+          <SectionHead
+            eyebrow="SURROUNDING AREA"
+            title="Nearby places we cover"
+            lede="Contact us to check a pickup location in the surrounding area."
+          />
+          <ul className="mt-8 flex flex-wrap gap-2">
+            {otherAreas.map((a) => (
+              <li
+                key={a}
+                className="rounded-lg border border-line bg-surface px-3 py-2 text-sm"
+              >
+                {a}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
 
       <Section>
         <div className="grid gap-9 lg:grid-cols-2 lg:items-start">
           <div>
-            <SectionHead eyebrow="AIRPORTS" title="Airports we run to" />
+            <SectionHead eyebrow="AIRPORTS" title="Airport transfers" />
             <ul className="mt-6 grid grid-cols-2 gap-3">
               {airports.map((a) => (
                 <li
@@ -122,50 +124,38 @@ export default function AreasPage() {
               ))}
             </ul>
           </div>
-          <div>
-            <SectionHead eyebrow="PORTS" title="Cruise and ferry ports" />
-            <ul className="mt-6 grid gap-3">
-              {ports.map((p) => (
-                <li
-                  key={p}
-                  className="rounded-lg border border-line bg-surface px-4 py-3 text-sm font-medium"
-                >
-                  {p}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-sm text-muted">
-              Cruise transfers are quoted as a fixed price including the drop at
-              the terminal, and we take the return leg on the same booking so
-              there is a car waiting when you dock.
-            </p>
-          </div>
+          {ports.length > 0 ? (
+            <div>
+              <SectionHead eyebrow="PORTS" title="Cruise and ferry ports" />
+              <ul className="mt-6 grid gap-3">
+                {ports.map((p) => (
+                  <li
+                    key={p}
+                    className="rounded-lg border border-line bg-surface px-4 py-3 text-sm font-medium"
+                  >
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </div>
       </Section>
 
       <Section ground="mist">
-        <div className="grid gap-9 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-          <div>
-            <SectionHead
-              eyebrow="REGULAR DESTINATIONS"
-              title="Journeys we make week in, week out"
-              lede="Knowing the route matters: where the drop-off has moved to, which approach avoids the worst of it, how much earlier you really need to leave."
-            />
-            <Figure photo="carExecutive" ratio="wide" className="mt-7" />
-          </div>
+        <div className="grid gap-9 lg:grid-cols-2 lg:items-start">
+          <SectionHead
+            eyebrow="BOOKING"
+            title="Ways to arrange a taxi"
+            lede="Choose the booking method that suits you."
+          />
           <CheckList
             className="sm:grid-cols-2"
             items={[
-              "Gatwick Airport, both terminals",
-              "Heathrow Airport, all terminals",
-              "Portsmouth, Havant and Fareham stations",
-              "Central London and the City",
-              "Southampton cruise terminals",
-              "Goodwood and Fontwell racecourses",
-              "Portsmouth Guildhall and local venues",
-              "Southampton, Chichester and the south coast",
-              "Queen Alexandra and Portsmouth hospitals",
-              "Universities across the South",
+              "Book online",
+              `Call ${business.phone}`,
+              `Text ${business.phone}`,
+              "Book through the app",
             ]}
           />
         </div>
@@ -174,12 +164,11 @@ export default function AreasPage() {
       <Section>
         <div className="rounded-lg border border-line bg-surface p-6 shadow-sm md:p-10">
           <h2 className="text-2xl font-bold md:text-3xl">
-            Travelling somewhere unusual?
+            Need to check a pickup?
           </h2>
           <p className="mt-3 max-w-[620px] text-base text-muted">
-            Long distance is normal work for us. Tell us the destination and we
-            will quote a fixed total for the journey, return leg included if you
-            need one.
+            Contact Western Cars Uckfield if you need to check whether your
+            pickup is within the Uckfield and surrounding local area.
           </p>
           <CtaGroup
             className="mt-7"

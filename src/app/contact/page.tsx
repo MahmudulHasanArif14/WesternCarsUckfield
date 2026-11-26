@@ -10,7 +10,7 @@ import { business } from "@/lib/business";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = {
-  title: "Contact Western Cars Portsmouth | Call or WhatsApp",
+  title: "Contact Western Cars Uckfield",
   description: `Contact ${business.name}: call ${business.phone} or WhatsApp ${business.whatsapp}. Answered ${business.hours}.`,
   alternates: { canonical: "/contact" },
 };
@@ -21,7 +21,7 @@ const channels = [
     label: "Call the office",
     value: business.phone,
     href: business.phoneHref,
-    note: "The fastest way to book, and the only way to get a price in under a minute. Answered day and night.",
+    note: `Call or text us about a taxi journey. Available ${business.hours}.`,
     Icon: PhoneIcon,
     external: false,
   },
@@ -30,7 +30,7 @@ const channels = [
     label: "WhatsApp",
     value: business.whatsapp,
     href: business.whatsappHref,
-    note: "Good for sending a flight number, an address or a photo of a parking spot — and you keep a copy of the conversation.",
+    note: "Message us about a journey or booking.",
     Icon: WhatsAppIcon,
     external: true,
   },
@@ -55,7 +55,7 @@ export default function ContactPage() {
         eyebrow="CONTACT"
         photo="carMpvSide"
         title="Get hold of us"
-        lede={`One number, answered ${business.hours}. For anything time-critical, call rather than message — you will have a price and a confirmed car before you hang up.`}
+        lede={`Call or text ${business.phone}, or contact us online. Our taxi service is available ${business.hours}.`}
         trail={[
           { name: "Home", path: "/" },
           { name: "Contact", path: "/contact" },
@@ -97,14 +97,13 @@ export default function ContactPage() {
             <SectionHead
               eyebrow="WHEN WE ANSWER"
               title="Open 24/7, every day"
-              lede="Open Monday through Sunday, 24 hours a day. Including bank holidays, Christmas Day and New Year. Early-morning airport runs and late-night returns are routine work, not an exception."
+              lede={`Our taxi service is available ${business.hours}. Call or text us at any time to discuss a journey.`}
             />
             <dl className="mt-7 grid gap-4">
               {[
-                ["Bookings and quotes", "Any hour, by phone or WhatsApp"],
-                ["Account enquiries", "By email, replied to within one working day"],
-                ["Wedding and event planning", "By email or a call at a time that suits you"],
-                ["Same-day courier jobs", "Call the office — we will give you a collection time"],
+                ["Taxi bookings", "Online, by phone, text or app"],
+                ["Gatwick transfers", "Book online or contact us"],
+                ["Vehicle options", "Ask about saloon, estate and MPV vehicles"],
               ].map(([k, v]) => (
                 <div
                   key={k}
@@ -122,16 +121,14 @@ export default function ContactPage() {
               Booking by phone? Have these ready
             </h2>
             <p className="mt-3 text-sm text-muted">
-              With these five things we can usually quote and confirm in a
-              single call.
+              These details help us understand the journey you want to book.
             </p>
             <ol className="mt-6 grid gap-4">
               {[
-                "Pickup address and destination",
+                "Pickup location and destination",
                 "Date and pickup time",
                 "Number of passengers",
-                "Number of large suitcases",
-                "Flight number, if it is an airport arrival",
+                "Vehicle preference, if you have one",
               ].map((item, i) => (
                 <li key={item} className="flex gap-4">
                   <span
@@ -152,7 +149,7 @@ export default function ContactPage() {
               >
                 Use the quote form
               </Link>{" "}
-              and we will come back to you with a fixed price.
+              and send your request to us by WhatsApp.
             </p>
           </div>
         </div>
@@ -162,7 +159,7 @@ export default function ContactPage() {
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch">
           <div className="overflow-hidden rounded-lg border border-line bg-mist shadow-sm">
             <iframe
-              title={`Map showing ${business.name} at ${business.addressStreet}, ${business.addressLocality}`}
+              title={`Map showing ${business.addressLocality}, East Sussex`}
               src={business.mapEmbedUrl}
               width="100%"
               height="420"
@@ -172,12 +169,11 @@ export default function ContactPage() {
             />
           </div>
           <div className="rounded-lg border border-line bg-surface p-6 shadow-sm md:p-8">
-            <h2 className="text-2xl font-bold">Our Portsmouth address</h2>
-            <address className="mt-4 text-sm leading-relaxed not-italic text-muted">
-              {business.addressStreet}<br />
-              {business.addressLocality}, {business.addressRegion} {business.postalCode}<br />
+            <h2 className="text-2xl font-bold">Our Uckfield service area</h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              {business.addressLocality}, {business.addressRegion}<br />
               United Kingdom
-            </address>
+            </p>
             <div className="mt-6 grid gap-3">
               <a
                 href={business.mapUrl}
@@ -185,15 +181,7 @@ export default function ContactPage() {
                 rel="noopener noreferrer"
                 className="font-semibold text-primary underline"
               >
-                Open in Google Maps
-              </a>
-              <a
-                href={business.googleReviewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-primary underline"
-              >
-                Leave a Google review
+                Google profile and reviews
               </a>
               <a
                 href={business.trustpilotUrl}
@@ -202,6 +190,14 @@ export default function ContactPage() {
                 className="font-semibold text-primary underline"
               >
                 Leave a Trustpilot review
+              </a>
+              <a
+                href={business.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary underline"
+              >
+                Visit us on Facebook
               </a>
             </div>
           </div>

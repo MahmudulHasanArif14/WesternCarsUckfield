@@ -39,7 +39,7 @@ export async function generateMetadata({
   const service = getService(slug);
   if (!service) return { title: "Service not found" };
   return {
-    title: `${service.name} in Portsmouth and Hampshire`,
+    title: `${service.name} in Uckfield`,
     description: service.summary,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
@@ -94,7 +94,7 @@ export default async function ServicePage({
       <PageHero
         eyebrow={service.group.toUpperCase()}
         photo={service.photo as PhotoKey}
-        title={`${service.name} in Portsmouth and Hampshire`}
+        title={`${service.name} in Uckfield`}
         lede={service.summary}
         trail={[
           { name: "Home", path: "/" },
@@ -167,7 +167,7 @@ export default async function ServicePage({
         <SectionHead
           eyebrow="YOU MIGHT ALSO NEED"
           title="Related services"
-          lede="Most bookings combine two of these — an airport run with a minibus, or a wedding with guest shuttles. We quote for the whole thing at once."
+          lede="Explore the other taxi service offered by Western Cars Uckfield."
         />
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((s) => (

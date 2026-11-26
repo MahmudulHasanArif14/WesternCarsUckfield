@@ -12,8 +12,8 @@ import { business } from "@/lib/business";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = {
-  title: "Book a Portsmouth Taxi | Get a Fixed Price",
-  description: `Request a fixed price from ${business.name}. Tell us where and when and we will quote the whole journey before you travel. Or call ${business.phone}, answered ${business.hours}.`,
+  title: "Book a Uckfield Taxi",
+  description: `Book a local taxi in Uckfield or a Gatwick transfer with ${business.name}. Book online or call or text ${business.phone}.`,
   alternates: { canonical: "/book" },
 };
 
@@ -33,10 +33,10 @@ export default function BookPage() {
       />
 
       <PageHero
-        eyebrow="GET A QUOTE"
+        eyebrow="BOOK A TAXI"
         photo="carSaloon"
-        title="Tell us the journey, we will give you a fixed price"
-        lede="No meter and no estimate that moves later. Fill this in and we will come back with a price for the whole journey — or call the office if you would rather sort it in one conversation."
+        title="Arrange a taxi journey"
+        lede={`Use our online booking service, or tell us about your journey and send an enquiry by WhatsApp. You can also call or text ${business.phone}.`}
         trail={[
           { name: "Home", path: "/" },
           { name: "Get a quote", path: "/book" },
@@ -50,7 +50,7 @@ export default function BookPage() {
             <p className="mt-2 mb-7 text-sm text-muted">
               Fields marked{" "}
               <span className="font-semibold text-primary">*</span> are required.
-              Everything else helps us price it accurately.
+              Add any details that will help us understand your journey.
             </p>
             <QuoteForm />
           </div>
@@ -61,8 +61,7 @@ export default function BookPage() {
                 Know the journey? Book it now
               </h2>
               <p className="mt-2 text-sm text-muted">
-                Our online booking system gives you a price and confirms the car
-                immediately — no waiting for us to come back to you.
+                Use our online booking service to arrange a taxi journey.
               </p>
               <div className="mt-6 grid gap-3">
                 <ButtonLink href={business.bookingUrl} size="lg">
@@ -87,35 +86,32 @@ export default function BookPage() {
                 </ButtonLink>
               </div>
               <p className="mt-4 text-xs text-muted">
-                Use the form instead when the journey needs explaining — a
-                wedding itinerary, a multi-vehicle group, an account enquiry.
+                Use the form to send journey details to us through WhatsApp.
               </p>
             </div>
 
             <div className="rounded-lg border border-line bg-surface p-6">
               <h2 className="text-base font-bold">
-                What your price includes
+                Vehicle options
               </h2>
               <CheckList
                 className="mt-4 text-sm"
                 items={[
-                  "The full journey, door to door",
-                  "Airport parking and drop-off charges",
-                  "Waiting time after a delayed landing",
-                  "Help with luggage",
-                  "Card payment on board at no extra cost",
+                  "Saloon",
+                  "Estate",
+                  "MPV",
+                  "6-, 7- and 8-seat options",
                 ]}
               />
             </div>
 
             <div className="rounded-lg border border-line bg-surface p-6">
               <h2 className="text-base font-bold">
-                Tell us about luggage
+                Tell us about your journey
               </h2>
               <p className="mt-2 text-sm text-muted">
-                It is the single most useful thing you can add. Eight seats does
-                not mean eight suitcases — give us the case count and we will
-                send a vehicle that actually fits the lot.
+                Include your pickup, destination, date and passenger count so
+                we can understand what you need.
               </p>
             </div>
           </aside>

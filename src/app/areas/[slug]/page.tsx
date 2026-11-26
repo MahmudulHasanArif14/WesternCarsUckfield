@@ -35,8 +35,8 @@ export async function generateMetadata({
   const town = getTown(slug);
   if (!town) return { title: "Area not found" };
   return {
-    title: `Taxi in ${town.name} | Airport Transfers & Private Hire`,
-    description: `${town.summary} Fixed prices, available ${business.hours}. Book online or call ${business.phone}.`,
+    title: `Taxi in ${town.name} | Gatwick Transfers`,
+    description: `${town.summary} Available ${business.hours}. Book online or call ${business.phone}.`,
     alternates: { canonical: `/areas/${town.slug}` },
     openGraph: {
       title: `Taxi in ${town.name} | ${business.name}`,
@@ -56,8 +56,6 @@ export default async function TownPage({
   if (!town) notFound();
 
   const faqs = townFaqs(town);
-  const others = towns.filter((t) => t.slug !== town.slug).slice(0, 4);
-
   return (
     <>
       <script
@@ -84,9 +82,9 @@ export default async function TownPage({
       />
 
       <PageHero
-        eyebrow={`${town.name.toUpperCase()}, HAMPSHIRE`}
+        eyebrow={`${town.name.toUpperCase()}, ${business.addressRegion.toUpperCase()}`}
         photo={town.photo as PhotoKey}
-        title={`Taxi in ${town.name} — airport transfers and private hire`}
+        title={`Taxi in ${town.name} — local journeys and Gatwick transfers`}
         lede={town.summary}
         trail={[
           { name: "Home", path: "/" },
@@ -109,10 +107,10 @@ export default async function TownPage({
             <div className="rounded-sm border border-primary bg-mist/40 p-6">
               <h2 className="text-base font-bold">Do you cover {town.name}?</h2>
               <p className="mt-3 text-base">
-                Yes. {business.name} covers {town.name} and the whole of{" "}
-                {business.region}, {business.hours}. We run fixed-price airport
-                transfers, local journeys, minibuses for groups, wheelchair
-                accessible vehicles and executive cars. Book online or call{" "}
+                Yes. {business.name} provides local taxi journeys in {town.name}
+                {" "}and the surrounding local area, and takes bookings for journeys
+                to Gatwick Airport. The service is available {business.hours}.
+                Book online, or call or text{" "}
                 <a
                   href={business.phoneHref}
                   className="font-semibold text-primary underline"
@@ -129,40 +127,42 @@ export default async function TownPage({
               </p>
             ))}
 
-            <div>
-              <h2 className="text-lg font-bold">
-                Also covering, around {town.name}
-              </h2>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {town.nearby.map((n) => (
-                  <li
-                    key={n}
-                    className="rounded-lg border border-line px-3 py-2 text-sm text-muted"
-                  >
-                    {n}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {town.nearby.length > 0 ? (
+              <div>
+                <h2 className="text-lg font-bold">
+                  Also covering, around {town.name}
+                </h2>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {town.nearby.map((n) => (
+                    <li
+                      key={n}
+                      className="rounded-lg border border-line px-3 py-2 text-sm text-muted"
+                    >
+                      {n}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </div>
 
           <aside className="rounded-lg border border-line bg-surface p-6 shadow-sm lg:sticky lg:top-[96px]">
-            <h2 className="text-lg font-bold">From {town.name}, typically</h2>
+            <h2 className="text-lg font-bold">Taxi options in {town.name}</h2>
             <ul className="mt-4 grid gap-3">
-              {town.journeys.map((j) => (
+              {[
+                "Local taxi journeys",
+                "Gatwick Airport transfers",
+                "Saloon, estate and MPV vehicles",
+                "6-, 7- and 8-seat options",
+              ].map((journey) => (
                 <li
-                  key={j.to}
+                  key={journey}
                   className="flex items-baseline justify-between gap-4 border-b border-line pb-3 last:border-0 last:pb-0"
                 >
-                  <span className="text-sm font-medium">{j.to}</span>
-                  <span className="shrink-0 text-xs text-muted">{j.time}</span>
+                  <span className="text-sm font-medium">{journey}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-xs text-muted">
-              Door-to-door estimates that vary with traffic. Every journey is
-              quoted as a fixed price before you travel.
-            </p>
             <p className="mt-4 border-t border-line pt-4 text-sm">
               <span className="block font-bold">Opening hours</span>
               <span className="mt-1 block text-muted">
@@ -198,7 +198,7 @@ export default async function TownPage({
         <SectionHead
           eyebrow={`SERVICES IN ${town.name.toUpperCase()}`}
           title={`What we do in ${town.name}`}
-          lede={`Every service we run is available in ${town.name} on the same terms and the same number.`}
+          lede={`Local taxi journeys and Gatwick Airport transfers are available from ${town.name}.`}
         />
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featuredServices.map((s) => (
@@ -224,10 +224,10 @@ export default async function TownPage({
             <CheckList
               className="mt-7"
               items={[
-                "Fixed price quoted before you travel",
                 `Available ${business.hours}`,
-                "Card and cash in every vehicle",
-                "Licensed drivers, licensed vehicles",
+                "Book online, by phone, text or app",
+                "Local journeys and Gatwick Airport transfers",
+                "Saloon, estate and MPV vehicles",
               ]}
             />
           </div>
@@ -257,28 +257,16 @@ export default async function TownPage({
 
       <Section ground="mist">
         <SectionHead
-          eyebrow="NEARBY"
-          title="Other towns we cover"
-          lede="Same firm, same fixed prices, same number."
+          eyebrow="SERVICE AREA"
+          title="Check a pickup outside Uckfield"
+          lede="Our local coverage includes Uckfield and the surrounding area. Contact us if you would like to check a pickup location."
         />
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {others.map((t) => (
-            <li key={t.slug}>
-              <Link
-                href={`/areas/${t.slug}`}
-                className="block rounded-lg border border-line bg-surface px-4 py-3 text-base font-medium transition-colors duration-150 ease-standard hover:border-primary hover:text-primary"
-              >
-                Taxis in {t.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
         <div className="mt-8">
           <Link
-            href="/areas"
+            href="/contact"
             className="rounded-sm text-sm font-semibold text-primary underline transition-colors duration-150 ease-standard hover:text-primary"
           >
-            See the full coverage area
+            Contact Western Cars Uckfield
           </Link>
         </div>
       </Section>

@@ -4,7 +4,7 @@ import { CookieBanner } from "@/components/cookie-banner";
 import { SiteHeader } from "@/components/site-header";
 import { MobileContactBar, SiteFooter } from "@/components/site-footer";
 import { business } from "@/lib/business";
-import { organizationSchema } from "@/lib/schema";
+import { organizationSchema, websiteSchema } from "@/lib/schema";
 import "./globals.css";
 
 const raleway = Raleway({
@@ -17,21 +17,18 @@ const raleway = Raleway({
 export const metadata: Metadata = {
   metadataBase: new URL(business.url),
   title: {
-    default: `${business.name} | ${business.tagline}`,
+    default: `${business.name} | Uckfield Taxi & Gatwick Transfers`,
     template: `%s | ${business.name}`,
   },
-  description: `Western Cars Portsmouth provides taxi and private hire services in Portsmouth and Hampshire, including airport transfers, local journeys, accessible travel and executive transport. Call ${business.phone}.`,
+  description: `Western Cars Uckfield provides local taxi journeys in Uckfield and the surrounding area, plus Gatwick Airport transfers. Available 24 hours. Call ${business.phone}.`,
   keywords: [
-    "taxi Portsmouth",
-    "Portsmouth taxi service",
-    "private hire Portsmouth",
-    "airport transfer Portsmouth",
-    "Gatwick airport transfer Portsmouth",
-    "Heathrow transfer Portsmouth",
-    "wheelchair accessible taxi Portsmouth",
-    "minibus hire Portsmouth",
-    "executive chauffeur Portsmouth",
-    "wedding car hire Portsmouth",
+    "Uckfield taxi",
+    "Uckfield taxis",
+    "taxi Uckfield to Gatwick",
+    "Gatwick airport transfer Uckfield",
+    "local taxi service Uckfield",
+    "24 hour taxi Uckfield",
+    "Western Cars Uckfield",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -40,7 +37,7 @@ export const metadata: Metadata = {
     url: business.url,
     siteName: business.name,
     title: `${business.name} | ${business.tagline}`,
-    description: `Fixed-price airport transfers, local taxis and executive travel across ${business.area}. Available ${business.hours}.`,
+    description: `Local taxi journeys in Uckfield and Gatwick Airport transfers. Available ${business.hours}. Call ${business.phone}.`,
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
@@ -65,6 +62,12 @@ export default function RootLayout({
           // Static, build-time JSON from our own data — no user input.
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(organizationSchema()),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteSchema()),
           }}
         />
         <a

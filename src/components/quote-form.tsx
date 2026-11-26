@@ -45,7 +45,7 @@ function validate(v: Values): Errors {
   if (!v.name.trim()) e.name = "Please tell us your name.";
   // UK numbers: 10–11 digits once spaces and +44 are stripped.
   const digits = v.phone.replace(/[^\d]/g, "");
-  if (!v.phone.trim()) e.phone = "We need a number to confirm your booking.";
+  if (!v.phone.trim()) e.phone = "We need a number to reply to your enquiry.";
   else if (digits.length < 10)
     e.phone = "That number looks too short — please check it.";
   if (v.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email))
@@ -59,7 +59,7 @@ function validate(v: Values): Errors {
 /** Builds a prefilled WhatsApp message as the no-JS-backend fallback. */
 function whatsappUrl(v: Values) {
   const lines = [
-    "Quote request from your website:",
+    "Taxi enquiry from your website:",
     `Name: ${v.name || "-"}`,
     `Phone: ${v.phone || "-"}`,
     v.email ? `Email: ${v.email}` : "",
@@ -77,7 +77,7 @@ export function QuoteForm() {
   const id = useId();
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Errors>({});
-  const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "ready">("idle");
 
   const set = <K extends keyof Values>(key: K, value: Values[K]) => {
     setValues((v) => ({ ...v, [key]: value }));
@@ -111,20 +111,20 @@ export function QuoteForm() {
     // how the office already takes bookings. Swap this for a POST to an API
     // route or form service when one exists.
     window.open(whatsappUrl(values), "_blank", "noopener,noreferrer");
-    setState("sent");
+    setState("ready");
   }
 
-  if (state === "sent") {
+  if (state === "ready") {
     return (
       <div
         role="status"
         className="rounded-sm border border-primary bg-surface p-6 shadow-sm"
       >
-        <h3 className="text-lg font-bold">Your request is on its way</h3>
+        <h3 className="text-lg font-bold">Your message is ready</h3>
         <p className="mt-3 text-base text-muted">
-          We have opened WhatsApp with your details filled in — press send and
-          we will come back to you with a fixed price. If WhatsApp did not
-          open, call us on{" "}
+          WhatsApp should have opened with your details filled in. Review the
+          message and press send. If it did not open, use the button below or
+          call us on{" "}
           <a
             href={business.phoneHref}
             className="font-semibold text-primary underline"
@@ -134,6 +134,9 @@ export function QuoteForm() {
           .
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
+          <ButtonLink href={whatsappUrl(values)} variant="outline">
+            Open WhatsApp
+          </ButtonLink>
           <ButtonLink href={business.phoneHref}>
             Call {business.phone}
           </ButtonLink>
@@ -196,7 +199,7 @@ export function QuoteForm() {
       <Field
         name="email"
         label="Email"
-        hint="Optional — we will send your written quote here."
+        hint="Optional — this address will be included in your WhatsApp message."
         type="email"
         inputMode="email"
         value={values.email}
@@ -239,7 +242,7 @@ export function QuoteForm() {
           error={errors.pickup}
           errorId={errorId("pickup")}
           describe={describe("pickup")}
-          placeholder="Street address, Portsmouth"
+          placeholder="Street address, Uckfield"
         />
         <Field
           name="destination"
@@ -250,7 +253,7 @@ export function QuoteForm() {
           error={errors.destination}
           errorId={errorId("destination")}
           describe={describe("destination")}
-          placeholder="Gatwick Airport, South Terminal"
+          placeholder="Gatwick Airport"
         />
       </div>
 
@@ -293,8 +296,8 @@ export function QuoteForm() {
           Anything we should know?
         </label>
         <p className="text-xs text-muted">
-          Flight number, number of large cases, wheelchair, child seat, pets, a
-          return leg — the more you tell us, the more accurate the price.
+          Add any details that will help us understand your pickup and
+          destination.
         </p>
         <textarea
           id={`${id}-notes`}
@@ -305,13 +308,13 @@ export function QuoteForm() {
           onChange={(e) => set("notes", e.target.value)}
           disabled={state === "sending"}
           maxLength={1000}
-          placeholder="BA2634 landing 19:40, two large cases and a dog."
+          placeholder="Pickup from Uckfield, destination Gatwick, 2 passengers."
         />
       </div>
 
       <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center">
         <Button type="submit" size="lg" disabled={state === "sending"}>
-          {state === "sending" ? "Sending…" : "Request a fixed price"}
+          {state === "sending" ? "Opening WhatsApp…" : "Continue in WhatsApp"}
         </Button>
         <p className="text-xs text-muted">
           Or call{" "}

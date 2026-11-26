@@ -1,10 +1,8 @@
 /**
  * Photo registry.
  *
- * Every image on the site is declared here with its licence and attribution.
- * All of these are freely licensed stock/documentary photographs of real West
- * Sussex places — they are NOT photographs of Western Cars vehicles, drivers or
- * customers, and nothing on the site presents them as such.
+ * Every image on the site is declared here with its alt text and any required
+ * licence attribution.
  *
  * REPLACING THESE WITH THE COMPANY'S OWN PHOTOGRAPHY:
  *   1. Drop the new file into `public/images/`.
@@ -29,8 +27,6 @@ export type Photo = {
   credit: Credit | null;
 };
 
-const CC_BY_2 = "https://creativecommons.org/licenses/by/2.0";
-const CC_BY_4 = "https://creativecommons.org/licenses/by/4.0";
 const CC_BY_SA_2 = "https://creativecommons.org/licenses/by-sa/2.0";
 const CC_BY_SA_4 = "https://creativecommons.org/licenses/by-sa/4.0";
 const COMMONS = "https://commons.wikimedia.org/wiki/File:";
@@ -40,22 +36,21 @@ const CROPPED = "Cropped from the original.";
 
 export const photos = {
   /* ── Vehicles ─────────────────────────────────────────────────────────
-     Representative vehicles of the types we run. Cropped to remove the
-     non-UK registration plates that appear in the source photographs. */
+     Representative vehicle images, cropped to remove non-UK plates. */
 
   carMpvFront: {
     src: "/images/car-mpv-front.jpeg",
-    alt: "A Western Cars people carrier used for group and airport journeys.",
+    alt: "A people carrier.",
     credit: null,
   },
   carMpvSide: {
     src: "/images/car-mpv-side.png",
-    alt: "A Western Cars people carrier ready for local and airport journeys.",
+    alt: "A people carrier.",
     credit: null,
   },
   carExecutive: {
     src: "/images/car-executive.jpg",
-    alt: "A black Mercedes-Benz S-Class executive saloon.",
+    alt: "A black Mercedes-Benz S-Class saloon.",
     credit: {
       author: "Alexander Migl",
       license: "CC BY-SA 4.0",
@@ -66,17 +61,17 @@ export const photos = {
   },
   carSaloon: {
     src: "/images/car-saloon.png",
-    alt: "A Western Cars saloon used for everyday journeys.",
+    alt: "A saloon car.",
     credit: null,
   },
   carEstate: {
     src: "/images/car-estate.png",
-    alt: "A Western Cars estate vehicle with luggage space for airport journeys.",
+    alt: "An estate car.",
     credit: null,
   },
   carAccessible: {
     src: "/images/car-mpv-side.png",
-    alt: "A Western Cars people carrier suitable for assisted and group journeys.",
+    alt: "A people carrier.",
     credit: null,
   },
 

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { business } from "@/lib/business";
-import { photos } from "@/lib/photos";
 import { AppBadges, BookNowIcon, PhoneIcon } from "./ui";
 
 /* ─────────────────────────────────────────────────────────────
@@ -13,68 +12,6 @@ import { AppBadges, BookNowIcon, PhoneIcon } from "./ui";
    bitmap — it stays sharp at any density and costs no extra request.
    Server-rendered: every word is in the initial HTML.
    ───────────────────────────────────────────────────────────── */
-
-function AppMockup() {
-  return (
-    <div
-      aria-hidden="true"
-      className="relative h-[460px] w-[220px] rounded-[2rem] border-4 border-ink/80 bg-navy p-2 shadow-xl ring-1 ring-surface/10"
-    >
-      {/* Earpiece notch */}
-      <div className="absolute top-3 left-1/2 h-1.5 w-14 -translate-x-1/2 rounded-full bg-surface/25" />
-
-      <div className="mt-5 flex h-[calc(100%-1.25rem)] flex-col overflow-hidden rounded-[1.5rem] bg-surface">
-        <div className="bg-primary px-4 py-3">
-          <p className="text-xs font-bold tracking-wide text-surface uppercase">
-            Western Cars
-          </p>
-          <p className="text-[10px] text-surface/80">Book a car</p>
-        </div>
-
-        <div className="flex-1 space-y-3 p-3">
-          <div className="rounded-lg border border-line p-2">
-            <p className="text-[9px] font-semibold text-muted uppercase">
-              Pick up
-            </p>
-            <p className="text-[11px] font-bold text-ink">
-              {business.base} Station
-            </p>
-          </div>
-          <div className="rounded-lg border border-line p-2">
-            <p className="text-[9px] font-semibold text-muted uppercase">
-              Drop off
-            </p>
-            <p className="text-[11px] font-bold text-ink">
-              Gatwick Airport, South
-            </p>
-          </div>
-
-          <div className="h-16 rounded-lg bg-mist">
-            {/* A suggestion of a route map, not a real one. */}
-            <svg viewBox="0 0 160 64" className="h-full w-full">
-              <path
-                d="M8 52 C 40 52, 46 18, 80 18 S 122 44, 152 12"
-                fill="none"
-                stroke="#3d58a4"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-              <circle cx="8" cy="52" r="4" fill="#1864dc" />
-              <circle cx="152" cy="12" r="4" fill="#1864dc" />
-            </svg>
-          </div>
-
-          <div className="rounded-btn bg-accent py-2 text-center text-[11px] font-bold text-surface">
-            Confirm booking
-          </div>
-          <p className="text-center text-[9px] text-muted">
-            Fixed price · 24/7
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export function HomeHero() {
   return (
@@ -102,8 +39,8 @@ export function HomeHero() {
             {business.region} Taxi &amp; Private Hire
           </p>
           <p className="mb-5 text-base opacity-90 md:text-lg">
-            Fixed-price airport transfers, local taxis and executive travel
-            across {business.region}. Book on the go or use our online service —
+            Local taxi journeys in Uckfield and the surrounding area, plus
+            transfers to Gatwick Airport. Book online, by phone, text or app —
             available {business.hours}.
           </p>
 
@@ -147,7 +84,6 @@ export function HomeHero() {
             className="rounded-[2rem] shadow-xl"
           />
 
-          {/* <AppMockup /> */}
         </div>
       </div>
     </section>

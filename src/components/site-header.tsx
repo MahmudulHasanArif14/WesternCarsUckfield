@@ -174,12 +174,9 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <ButtonLink
-              href={business.bookingUrl}
-              className="hidden sm:inline-flex"
-            >
-              Book Online
-            </ButtonLink>
+            <div className="hidden sm:block">
+              <ButtonLink href={business.bookingUrl}>Book Online</ButtonLink>
+            </div>
 
             <button
               ref={toggleRef}

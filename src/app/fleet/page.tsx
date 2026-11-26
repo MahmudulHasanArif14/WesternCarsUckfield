@@ -11,8 +11,8 @@ import type { PhotoKey } from "@/lib/photos";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = {
-  title: "Our Fleet — Saloons, Estates, Minibuses & Accessible Vehicles",
-  description: `The ${business.name} fleet: saloons, estates for extra luggage, 6-8 seater minibuses, wheelchair accessible vehicles and executive cars. Call ${business.phone} and we will match the vehicle to the journey.`,
+  title: "Taxi Vehicle Options in Uckfield",
+  description: `${business.name} offers saloon, estate and MPV vehicles, including 6-, 7- and 8-seat options. Call ${business.phone} to discuss a journey.`,
   alternates: { canonical: "/fleet" },
 };
 
@@ -20,73 +20,35 @@ const fleet = [
   {
     name: "Saloon",
     photo: "carSaloon",
-    capacity: "Up to 4 passengers · 2 large cases",
-    body: "The everyday car. Station runs, appointments, local journeys and a couple travelling to the airport with normal luggage.",
+    capacity: "Saloon vehicle",
+    body: "A saloon option for local taxi journeys and Gatwick Airport transfers.",
     good: [
-      "Local journeys and station transfers",
-      "Up to four passengers",
-      "Two large cases plus hand luggage",
-      "Card payment on board",
+      "Local taxi journeys",
+      "Uckfield to Gatwick transfers",
+      "Ask about availability when booking",
     ],
   },
   {
     name: "Estate",
     photo: "carEstate",
-    capacity: "Up to 4 passengers · 4 large cases",
-    body: "Same number of seats as the saloon but roughly double the boot. The right choice when the luggage, not the party size, is the problem.",
+    capacity: "Estate vehicle",
+    body: "An estate option for passengers who prefer a vehicle with an estate body style.",
     good: [
-      "Airport runs with full luggage",
-      "Golf clubs, skis and pushchairs",
-      "Cruise port transfers",
-      "University term runs",
+      "Local taxi journeys",
+      "Uckfield to Gatwick transfers",
+      "Ask about availability when booking",
     ],
   },
   {
     name: "MPV / People Carrier",
     photo: "carMpvFront",
-    capacity: "Up to 6 passengers · 4 large cases",
-    body: "Keeps a family or small group together in one vehicle at one fare, with enough boot space to still be useful at an airport.",
+    capacity: "MPV vehicle",
+    body: "MPV vehicles are available, including 6-, 7- and 8-seat options.",
     good: [
-      "Families of five or six",
-      "Small groups to events",
-      "Child seats fitted on request",
-      "Airport work with moderate luggage",
-    ],
-  },
-  {
-    name: "8 Seater Minibus",
-    photo: "carMpvSide",
-    capacity: "Up to 8 passengers · luggage varies",
-    body: "Our largest standard vehicle. Eight three-point belts. With a full load of passengers, luggage space is limited — tell us your case count and we will be straight with you about whether one vehicle is enough.",
-    good: [
-      "Groups of seven or eight",
-      "Nights out and event travel",
-      "Sports teams and golf trips",
-      "Hen and stag transport",
-    ],
-  },
-  {
-    name: "Wheelchair Accessible Vehicle",
-    photo: "carAccessible",
-    capacity: "1 wheelchair + up to 4 passengers",
-    body: "Rear ramp access with four-point chair restraints and a separate occupant belt, so most passengers travel without transferring out of their chair.",
-    good: [
-      "Manual and most powered chairs",
-      "Hospital, clinic and day-centre runs",
-      "Carer or companion travels free",
-      "No charge for extra loading time",
-    ],
-  },
-  {
-    name: "Executive Saloon",
-    photo: "carExecutive",
-    capacity: "Up to 3 passengers · 2 large cases",
-    body: "Kept to showroom standard with a suited driver, for client-facing journeys, VIP travel and chauffeur bookings by the half-day or day.",
-    good: [
-      "Client collection and corporate travel",
-      "VIP and escort journeys",
-      "Weddings and formal occasions",
-      "Half-day, full-day and multi-day hire",
+      "6-seat option",
+      "7-seat option",
+      "8-seat option",
+      "Ask about availability when booking",
     ],
   },
 ];
@@ -108,9 +70,9 @@ export default function FleetPage() {
 
       <PageHero
         eyebrow="OUR FLEET"
-        photo="carExecutive"
-        title="The right vehicle for the journey, not just the nearest one"
-        lede="Seat count is the obvious question; luggage is usually the one that catches people out. Tell us passengers and large cases when you book and we will match the vehicle properly."
+        photo="carMpvFront"
+        title="Vehicle options for Uckfield taxi journeys"
+        lede="Choose from saloon, estate and MPV vehicles, including 6-, 7- and 8-seat options."
         trail={[
           { name: "Home", path: "/" },
           { name: "Fleet", path: "/fleet" },
@@ -155,18 +117,16 @@ export default function FleetPage() {
 
       <Section ground="mist">
         <SectionHead
-          eyebrow="EVERY VEHICLE"
-          title="What you get whichever car turns up"
+          eyebrow="VEHICLE OPTIONS"
+          title="Choosing a vehicle for your trip"
         />
         <CheckList
           className="mt-8 sm:grid-cols-2 lg:grid-cols-3"
           items={[
-            "Licensed vehicle, licensed driver",
-            "Fully insured for private hire",
-            "Card and cash payment on board",
-            "Non-smoking throughout",
-            "Child seats and boosters on request",
-            "Clean inside, every journey",
+            "Saloon, estate and MPV options",
+            "6-, 7- and 8-seat options",
+            "Local Uckfield taxi journeys",
+            "Gatwick Airport transfers",
           ]}
         />
       </Section>
@@ -177,9 +137,8 @@ export default function FleetPage() {
             Not sure which you need?
           </h2>
           <p className="mt-3 max-w-[620px] text-base text-muted">
-            Tell us the number of passengers and the number of large cases and
-            we will tell you which vehicle fits — including when the honest
-            answer is that you need two.
+            Call or text us on {business.phone} to discuss the vehicle options
+            for your journey.
           </p>
           <CtaGroup
             className="mt-7"

@@ -11,12 +11,13 @@ const quickLinks = [
   { href: business.bookingUrl, label: "Book Now", external: true },
   { href: business.googleProfileUrl, label: "Google Business Profile", external: true },
   { href: business.trustpilotUrl, label: "Trustpilot", external: true },
+  { href: business.facebookUrl, label: "Facebook", external: true },
   { href: "/services", label: "Our Taxi Services" },
   { href: "/services/airport-transfers", label: "Airport Transfers" },
-  { href: "/areas/pulborough", label: "Pulborough Taxis" },
+  { href: "/areas/uckfield", label: "Uckfield Taxis" },
   { href: "/areas", label: "Areas We Cover" },
   { href: "/fleet", label: "Our Fleet" },
-  { href: "/book", label: "Get a Quote" },
+  { href: "/book", label: "Book a Taxi" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -35,12 +36,10 @@ export function SiteFooter() {
         <div>
           <FooterHeading>About Western Cars</FooterHeading>
           <p className="text-sm leading-relaxed opacity-80">
-            {business.name} provides taxi and private hire across
-            {business.region}. Specialising
-            in fixed-price airport transfers to Gatwick, Heathrow, Luton,
-            Stansted and Southampton, alongside local journeys, minibus and
-            group travel, wheelchair accessible vehicles, executive cars and
-            wedding hire. Available {business.hours}.
+            {business.name} provides local taxi journeys in {business.region}{" "}
+            and transfers to Gatwick Airport. Saloon, estate and MPV vehicles
+            are available, including 6-, 7- and 8-seat options. Available{" "}
+            {business.hours}.
           </p>
         </div>
 
@@ -99,8 +98,7 @@ export function SiteFooter() {
           </address>
 
           <p className="mt-4 text-sm opacity-80">
-            {business.addressStreet}, {business.base}, {business.postalCode} ·
-            Open {business.hours}
+            Serving {business.region} · Open {business.hours}
           </p>
         </div>
       </div>
@@ -124,8 +122,8 @@ export function SiteFooter() {
 
       <div className="border-t border-primary/40 py-4 text-center text-xs opacity-70">
         <div className="container-page">
-          &copy; Copyright {copyrightYear} – {business.legalName}. Licensed
-          private hire operator covering {business.region}.
+          &copy; Copyright {copyrightYear} – {business.name}. Taxi service in{" "}
+          {business.base}, available {business.hours}.
         </div>
       </div>
     </footer>
